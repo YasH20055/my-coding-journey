@@ -1,0 +1,7 @@
+import numpy as np
+
+arr = np.array([4, 8, 12, 16, 20, 24])
+
+result = arr[(arr > 10) & (arr % 4 == 0)]
+
+print(result)
