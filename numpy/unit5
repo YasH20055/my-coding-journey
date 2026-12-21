@@ -1,0 +1,13 @@
+UNIT 5: Aggregation Functions
+Topic	Status
+np.sum()	✅
+np.mean()	✅
+np.max()	✅
+np.min()	✅
+axis=0	✅
+axis=1	✅
+Row-wise sum	✅
+Column-wise sum	✅
+Row-wise mean	✅
+Column-wise mean	✅
+np.std()	🟡
