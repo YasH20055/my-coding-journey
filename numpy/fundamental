@@ -1,0 +1,14 @@
+UNIT 1: NumPy Fundamentals
+Topic	Status
+Introduction to NumPy	✅
+import numpy as np	✅
+Creating arrays using np.array()	✅
+NumPy arrays vs Python lists	✅
+1D arrays	✅
+2D arrays	✅
+Array indexing	✅
+Accessing rows	✅
+Accessing columns	✅
+Accessing individual matrix elements	✅
+Array slicing basics	✅
+2D array slicing	🔄
