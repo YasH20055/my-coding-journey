@@ -1,0 +1,9 @@
+UNIT 8: NumPy Linear Algebra
+Topic	Status
+Matrix transpose (.T)	🟡
+Matrix inverse (np.linalg.inv())	🟡
+Eigenvalues and eigenvectors (np.linalg.eig())	✅ Basic usage
+Determinant (np.linalg.det())	🟡
+Solving linear equations (np.linalg.solve())	✅ Basic usage
+Matrix rank (np.linalg.matrix_rank())	🟡
+Singular Value Decomposition (np.linalg.svd())	🟡
