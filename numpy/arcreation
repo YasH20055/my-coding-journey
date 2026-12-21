@@ -1,0 +1,10 @@
+
+UNIT 3: Array Creation Functions
+Topic	Status
+np.arange()	✅
+np.arange(start, stop, step)	✅
+np.linspace()	✅
+np.zeros()	✅
+np.ones()	🟡
+np.eye()	🟡
+np.random	🟡
