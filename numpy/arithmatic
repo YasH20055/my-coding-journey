@@ -1,0 +1,10 @@
+UNIT 4: NumPy Arithmetic
+Topic	Status
+Scalar addition	✅
+Scalar multiplication	✅
+Element-wise addition	✅
+Element-wise multiplication	✅
+Element-wise division	✅
+Modulo operations	✅
+Broadcasting	🔄
+Matrix multiplication using @	🔄
