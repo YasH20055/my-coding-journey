@@ -1,0 +1,11 @@
+UNIT 6: Filtering and Sorting
+Topic	Status
+Comparison operations	✅
+Boolean masks	✅
+Single-condition Boolean indexing	✅
+Multiple-condition Boolean indexing	🔄
+Filtering even and odd numbers	🔄
+np.where()	🟡
+np.unique()	🟡
+np.sort()	🟡
+np.argsort()	🟡
