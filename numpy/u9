@@ -1,0 +1,8 @@
+UNIT 9: Data Processing
+Topic	Status
+Min-Max Normalization	🟡
+Missing values (np.nan)	🟡
+Detecting missing values (np.isnan())	🟡
+Ignoring missing values (np.nanmean())	🟡
+Saving arrays (np.save())	🟡
+Loading arrays (np.load())	🟡
