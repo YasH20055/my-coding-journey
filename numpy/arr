@@ -1,0 +1,9 @@
+Topic	Status
+.shape	✅
+.size	✅
+.ndim	✅
+.dtype	✅
+dtype=float	✅
+.astype(int)	✅
+.astype(float)	✅
+.reshape()	🔄
