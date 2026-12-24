@@ -1,0 +1,36 @@
+Example: Robot Sensor Data
+
+
+import pandas as pd
+ 
+df = pd.DataFrame({
+    "Robot": ["R1", "R1", "R2", "R2"],
+    "Sensor": ["Temperature", "Distance", "Temperature", "Distance"],
+    "Value": [35, 10, 40, 20]
+})
+Our data:
+
+Robot	Sensor	Value
+R1	Temperature	35
+R1	Distance	10
+R2	Temperature	40
+R2	Distance	20
+2. Create a Pivot Table
+
+
+result = pd.pivot_table(
+    df,
+    values="Value",
+    index="Robot",
+    columns="Sensor",
+    aggfunc="mean"
+)
+ 
+print(result)
+Output
+
+
+Sensor  Distance  Temperature
+Robot
+R1          10.0         35.0
+R2          20.0         40.0
