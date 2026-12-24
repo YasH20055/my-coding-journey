@@ -1,0 +1,33 @@
+DataFrame 1: Robot Information
+
+
+
+import pandas as pd
+ 
+robots = pd.DataFrame({
+    "Robot_ID": [1, 2, 3],
+    "Name": ["Rover", "Drone", "Arm"]
+})
+DataFrame 2: Battery Information
+
+
+
+battery = pd.DataFrame({
+    "Robot_ID": [1, 2, 3],
+    "Battery": [80, 65, 90]
+})
+We want to combine them using Robot_ID.
+
+Code
+
+
+result = pd.merge(robots, battery, on="Robot_ID")
+ 
+print(result)
+Output
+
+
+   Robot_ID   Name  Battery
+0         1  Rover       80
+1         2  Drone       65
+2         3    Arm       90
