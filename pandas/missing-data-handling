@@ -1,0 +1,64 @@
+1. Detect Missing Values
+Consider a robotics sensor dataset:
+
+
+
+import pandas as pd
+import numpy as np
+ 
+df = pd.DataFrame({
+    "Robot": ["R1", "R2", "R3", "R4"],
+    "Temperature": [35, np.nan, 40, 38],
+    "Battery": [80, 65, np.nan, 90]
+})
+Check for missing values
+
+
+print(df.isna())
+Output:
+
+
+
+   Robot  Temperature  Battery
+0  False        False    False
+1  False         True    False
+2  False        False     True
+3  False        False    False
+Count missing values
+
+
+print(df.isna().sum())
+ 
+Output:
+
+
+
+Robot          0
+Temperature    1
+Battery        1
+dtype: int64
+ 
+2. Remove Missing Values
+
+
+cleaned = df.dropna()
+ 
+This removes rows containing missing values.
+
+Important: Removing rows can discard useful information.
+
+3. Replace Missing Values
+We can replace missing temperatures with the average of available temperatures:
+
+
+
+df["Temperature"] = df["Temperature"].fillna(
+    df["Temperature"].mean()
+)
+For battery readings:
+
+
+
+df["Battery"] = df["Battery"].fillna(
+    df["Battery"].median()
+)
