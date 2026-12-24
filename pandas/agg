@@ -1,0 +1,20 @@
+Example: Robot Sensor Data
+
+
+import pandas as pd
+ 
+data = {
+    "Robot": ["R1", "R2", "R1", "R2", "R1", "R2"],
+    "Distance": [10, 20, 15, 25, 20, 30]
+}
+ 
+df = pd.DataFrame(data)
+Calculate Multiple Statistics
+
+
+result = df.groupby("Robot")["Distance"].agg(
+    ["mean", "max", "min"]
+)
+ 
+print(result)
+ 
