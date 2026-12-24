@@ -1,0 +1,9 @@
+import pandas as pd
+
+data = {
+    "Name": ["Yash", "Rahul", "Amit", "Rohan"],
+    "Age": [21, 22, 20, 23],
+    "Marks": [90, 75, 85, 60]
+}
+
+df = pd.DataFrame(data)
