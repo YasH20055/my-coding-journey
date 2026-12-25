@@ -1,0 +1,74 @@
+Feature Engineering for Machine Learning
+
+This is an important topic for your AI/ML and Robotics career.
+
+1. What is Feature Engineering?
+
+Feature engineering means creating useful new variables from existing data.
+
+For example, a robot records:
+
+Distance traveled
+Time taken
+
+We can calculate a new feature:
+
+Speed = Distance ÷ Time
+
+This new feature may help a machine learning model understand robot movement.
+
+2. Practical Example: Robot Sensor Data
+import pandas as pd
+ 
+df = pd.DataFrame({
+    "Robot": ["R1", "R2", "R3"],
+    "Distance": [100, 150, 200],
+    "Time": [10, 15, 20]
+})
+Create a New Feature
+df["Speed"] = df["Distance"] / df["Time"]
+ 
+print(df)
+Output
+  Robot  Distance  Time  Speed
+0    R1       100    10   10.0
+1    R2       150    15   10.0
+2    R3       200    20   10.0
+Why?
+
+For R1:
+
+Speed=\frac{100}{10}=10
+
+The same calculation applies to each robot.
+
+Important: In real datasets, check for zero or missing time values before division.
+
+3. Creating Categorical Features
+
+We can also create categories from numerical measurements.
+
+df["Speed_Category"] = df["Speed"].apply(
+    lambda x: "Fast" if x > 8 else "Slow"
+)
+
+This creates a new column containing labels.
+
+Example Result
+Robot  Speed  Speed_Category
+R1     10.0  Fast
+R2     10.0  Fast
+R3     10.0  Fast
+4. Why Feature Engineering Matters
+
+In machine learning, the quality of input features can strongly affect model performance.
+
+Examples for robotics:
+
+Speed calculated from distance and time
+Acceleration calculated from velocity changes
+Temperature variation
+Battery discharge rate
+Sensor measurement averages
+
+These features can support predictive maintenance, anomaly detection, and other ML applications.
