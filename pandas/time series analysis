@@ -1,0 +1,69 @@
+Time-Series Analysis
+
+This topic is particularly relevant to your AI/ML and Robotics goals.
+
+1. What is time-series data?
+
+Time-series data consists of measurements recorded over time.
+
+For example, a robot records temperature readings every minute.
+
+import pandas as pd
+ 
+df = pd.DataFrame({
+    "Time": [
+        "2026-01-01 10:00",
+        "2026-01-01 10:01",
+        "2026-01-01 10:02",
+        "2026-01-01 10:03"
+    ],
+    "Temperature": [25, 27, 30, 28]
+})
+
+Initially, the Time column contains strings.
+
+2. Convert Strings to Datetime
+df["Time"] = pd.to_datetime(df["Time"])
+
+Now Pandas recognizes the values as dates and times.
+
+This enables time-based operations.
+
+3. Set Time as the Index
+df = df.set_index("Time")
+
+Now the DataFrame uses timestamps as row labels.
+
+4. Resampling Data
+
+Suppose we want to calculate the average temperature every two minutes.
+
+result = df.resample("2min").mean()
+ 
+print(result)
+Output
+                     Temperature
+Time
+2026-01-01 10:00:00         26.0
+2026-01-01 10:02:00         29.0
+Explanation
+
+First interval:
+
+\frac{25+27}{2}=26
+
+Second interval:
+
+\frac{30+28}{2}=29
+
+This technique is useful for summarizing sensor measurements.
+
+5. Time-Based Filtering
+
+You can also select readings from a specific time range:
+
+result = df.loc[
+    "2026-01-01 10:01":"2026-01-01 10:03"
+]
+
+This selects readings within the specified timestamp range.
