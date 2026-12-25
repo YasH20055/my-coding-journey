@@ -1,0 +1,71 @@
+Rolling Windows and Moving Averages
+1. What is a rolling window?
+
+Imagine a robot collecting distance measurements:
+
+distances = [10, 20, 30, 40, 50]
+
+Sensor readings can fluctuate. Instead of examining each reading separately, we can calculate an average over a moving group of readings.
+
+This is called a rolling average or moving average.
+
+2. Pandas Example
+import pandas as pd
+ 
+df = pd.DataFrame({
+    "Distance": [10, 20, 30, 40, 50]
+})
+ 
+df["Moving_Avg"] = df["Distance"].rolling(window=3).mean()
+ 
+print(df)
+Output
+   Distance  Moving_Avg
+0        10         NaN
+1        20         NaN
+2        30        20.0
+3        40        30.0
+4        50        40.0
+3. How does it work?
+
+We specified:
+
+rolling(window=3)
+
+This means Pandas calculates the average using three consecutive values.
+
+First complete window:
+
+\frac{10+20+30}{3}=20
+
+Second window:
+
+\frac{20+30+40}{3}=30
+
+Third window:
+
+\frac{30+40+50}{3}=40
+
+The first two results are NaN because there aren't three readings available yet.
+
+4. Handling the Initial NaN Values
+
+We can use:
+
+df["Moving_Avg"] = df["Distance"].rolling(
+    window=3,
+    min_periods=1
+).mean()
+
+Now Pandas calculates an average even when fewer than three readings are available.
+
+Output:
+
+   Distance  Moving_Avg
+0        10        10.0
+1        20        15.0
+2        30        20.0
+3        40        30.0
+4        50        40.0
+
+Important: Rolling averages smooth measurements, but they can also delay the detection of sudden changes.
