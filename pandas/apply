@@ -1,0 +1,48 @@
+1. Pandas map()
+Use Series.map() to transform values in a single column.
+
+Example: Robot Battery Status
+
+
+import pandas as pd
+ 
+df = pd.DataFrame({
+    "Robot": ["R1", "R2", "R3"],
+    "Battery": [80, 25, 60]
+})
+Suppose we want to classify each robot's battery level.
+
+
+
+df["Status"] = df["Battery"].map(
+    lambda x: "Low" if x < 30 else "Normal"
+)
+ 
+print(df)
+Output
+
+
+  Robot  Battery  Status
+0    R1       80  Normal
+1    R2       25     Low
+2    R3       60  Normal
+Explanation
+df["Battery"] selects the battery column.
+.map() applies the function to each value.
+The lambda returns "Low" or "Normal".
+df["Status"] stores the results in a new column.
+2. Pandas apply()
+apply() lets you apply a function along an axis of a DataFrame.
+
+Example: Combining Two Columns
+
+
+df["Robot_Info"] = df.apply(
+    lambda row: f'{row["Robot"]}: {row["Battery"]}%',
+    axis=1
+)
+Here:
+
+axis=1 means the function receives each row.
+row["Robot"] accesses the robot ID.
+row["Battery"] accesses its battery value.
