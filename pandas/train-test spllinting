@@ -1,0 +1,90 @@
+Train-Test Splitting
+1. What is Train-Test Splitting?
+When building a machine learning model, we shouldn't train and evaluate it using exactly the same data.
+
+We divide our dataset into two parts:
+
+Training data: Used to teach the model.
+Testing data: Used to evaluate how well the trained model performs on unseen examples.
+For example, with an 80/20 split:
+
+80% is used for training.
+20% is reserved for testing.
+This helps us assess whether the model generalizes beyond its training examples.
+
+2. Practical Example
+Suppose we have robot maintenance data:
+
+
+
+import pandas as pd
+ 
+df = pd.DataFrame({
+    "Temperature": [30, 35, 40, 45, 50],
+    "Battery": [90, 80, 70, 60, 50],
+    "Fault": [0, 0, 0, 1, 1]
+})
+Step 1: Separate Features and Target
+
+
+X = df[["Temperature", "Battery"]]
+y = df["Fault"]
+Here:
+
+X contains the input features.
+y contains the target we want to predict.
+Step 2: Split the Dataset
+We use Scikit-Learn:
+
+
+
+from sklearn.model_selection import train_test_split
+ 
+X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.2,
+    random_state=42
+)
+Understand the Parameters
+test_size=0.2
+
+Reserves 20% of the dataset for testing.
+
+random_state=42
+
+Controls the random splitting process so the same data and settings produce a reproducible split.
+
+Step 3: Check the Shapes
+
+
+print(X_train.shape)
+print(X_test.shape)
+ 
+Output:
+
+
+
+(4, 2)
+(1, 2)
+This example contains five records and two input features.
+
+Important: Five records are far too few for meaningful model evaluation. We're using this dataset only to understand the code.
+
+3. Critical Concept: Data Leakage
+Suppose you calculate the average temperature using the entire dataset before splitting it.
+
+Then you use that average to replace missing values in both training and testing data.
+
+Information from the test data has influenced preprocessing.
+
+This is called data leakage.
+
+Better Approach
+Split the dataset.
+Learn preprocessing parameters from the training data.
+Apply those parameters to both training and test data.
+Train the model.
+Evaluate using the test data.
+Later, we'll automate this using Scikit-Learn pipelines.
+
