@@ -1,0 +1,138 @@
+Machine Learning Data Preprocessing
+🎯 Today's Goal
+
+Understand how raw data becomes suitable for training a machine learning model.
+
+You've already learned Pandas, NumPy, missing values, and feature engineering. Now we'll connect them into a real ML workflow.
+
+1. What Is ML Data Preprocessing?
+
+Real datasets often contain:
+
+Missing values
+Duplicate records
+Incorrect data types
+Categorical values
+Features with different numerical scales
+Irrelevant columns
+
+Preprocessing means preparing this data so a machine learning algorithm can use it appropriately.
+
+Example: Robot Maintenance Dataset
+
+We'll use a small illustrative dataset.
+
+import pandas as pd
+import numpy as np
+ 
+df = pd.DataFrame({
+    "Robot": ["R1", "R2", "R3", "R4", "R5"],
+    "Temperature": [35, 40, np.nan, 45, 38],
+    "Battery": [80, 60, 75, np.nan, 90],
+    "Operating_Hours": [100, 250, 180, 400, 120],
+    "Status": ["Normal", "Normal", "Fault", "Fault", "Normal"]
+})
+ 
+print(df)
+
+Here, Status is the value we eventually want a model to predict.
+
+2. Step One: Inspect the Dataset
+
+Before cleaning anything, inspect the data.
+
+print(df.head())
+print(df.info())
+print(df.isna().sum())
+print(df.describe())
+What each command does
+Command	Purpose
+head()	Displays the first five rows by default
+info()	Shows columns, data types and non-null counts
+isna().sum()	Counts missing values per column
+describe()	Summarizes numerical columns by default
+
+Important: Don't immediately delete rows containing missing values. First understand the dataset.
+
+3. Step Two: Separate Features and Target
+
+In supervised machine learning, we separate the input variables from the value we're predicting.
+
+X = df[["Temperature", "Battery", "Operating_Hours"]]
+ 
+y = df["Status"]
+
+Here:
+
+Features (X)
+
+Temperature
+Battery
+Operating hours
+
+Target (y)
+
+Robot status
+
+The model will eventually learn relationships between the features and target.
+
+4. Step Three: Handle Missing Values
+
+For this example, we could replace missing numerical values with the median.
+
+X = X.fillna(X.median())
+
+However, there's a critical ML rule:
+
+For a real model, split the dataset into training and test sets first. Calculate replacement values using training data only, then apply them to the test data.
+
+Otherwise, information from the test dataset can influence training. This is called data leakage.
+
+Later, we'll implement this properly using Scikit-Learn pipelines.
+
+5. Step Four: Encode the Target
+
+Our target contains strings:
+
+"Normal"
+"Fault"
+
+For this binary classification example, we can encode them as:
+
+y = y.map({
+    "Normal": 0,
+    "Fault": 1
+})
+
+Now:
+
+Normal → 0
+Fault  → 1
+
+This prepares the target labels for numerical processing.
+
+6. Step Five: Feature Scaling
+
+Suppose:
+
+Temperature = 35
+Battery = 80
+Operating_Hours = 400
+
+These features have different numerical ranges.
+
+Some ML algorithms benefit from feature scaling.
+
+A common technique is standardization:
+
+z=\frac{x-\mu}{\sigma}
+
+Where:
+
+x = Original value
+\mu = Training-data mean
+\sigma = Training-data standard deviation
+
+We'll implement this with StandardScaler when we begin Scikit-Learn.
+
+Not every ML algorithm requires scaling.
