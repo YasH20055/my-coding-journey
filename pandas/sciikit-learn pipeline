@@ -1,0 +1,90 @@
+ML Preprocessing: Lesson 17
+Scikit-Learn Pipeline
+
+You've already been introduced to ColumnTransformer. Now we'll learn how to combine preprocessing and model training into one workflow.
+
+1. What is a Pipeline?
+
+A Pipeline connects multiple processing steps in a fixed order.
+
+For example:
+
+Handle missing values.
+Scale numerical features.
+Train a machine learning model.
+Use the same preprocessing when making predictions.
+
+Scikit-Learn pipelines can combine transformers with a final prediction model. They also help prevent data leakage during model evaluation.
+
+2. Our First Pipeline
+
+Let's use a simple numerical dataset.
+
+import pandas as pd
+ 
+from sklearn.pipeline import Pipeline
+from sklearn.impute import SimpleImputer
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+Example Dataset
+df = pd.DataFrame({
+    "Temperature": [30, 35, 40, 45, 50, 55],
+    "Battery": [90, 85, 75, 65, 55, 45],
+    "Fault": [0, 0, 0, 1, 1, 1]
+})
+ 
+X = df[["Temperature", "Battery"]]
+y = df["Fault"]
+
+Here:
+
+X contains the input features.
+y contains the target labels.
+3. Create the Pipeline
+pipeline = Pipeline([
+    ("imputer", SimpleImputer(strategy="median")),
+    ("scaler", StandardScaler()),
+    ("model", LogisticRegression())
+])
+Understand the steps
+
+Step 1: Imputer
+
+SimpleImputer(strategy="median")
+
+Replaces missing values using the median learned during fitting.
+
+Step 2: Scaler
+
+StandardScaler()
+
+Standardizes numerical features.
+
+Step 3: Model
+
+LogisticRegression()
+
+Trains a classification model.
+
+The pipeline applies these operations in sequence.
+
+4. Train the Pipeline
+pipeline.fit(X, y)
+
+This fits the preprocessing steps and trains the model.
+
+For a real evaluation, we should split the dataset first and fit the pipeline only on training data.
+
+5. Make a Prediction
+new_robot = pd.DataFrame({
+    "Temperature": [42],
+    "Battery": [70]
+})
+ 
+prediction = pipeline.predict(new_robot)
+ 
+print(prediction)
+
+The pipeline automatically applies the fitted preprocessing steps before making the prediction.
+
+Important: This tiny dataset is only for understanding the workflow. It cannot establish reliable real-world fault prediction performance.
