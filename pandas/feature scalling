@@ -1,0 +1,110 @@
+ML Preprocessing: Lesson 15
+Feature Scaling
+
+You've been introduced to categorical encoding. Next is feature scaling, an important step in preparing numerical features for machine learning.
+
+1. Why do we need feature scaling?
+
+Imagine a robotics dataset:
+
+Robot	Temperature	Operating Hours
+R1	35	100
+R2	40	500
+R3	45	1000
+
+The features have different numerical ranges.
+
+Some algorithms, especially distance-based methods and models using regularization, can be sensitive to these differences.
+
+Two common scaling techniques are:
+
+Standardization
+Min-Max Scaling
+2. Standardization
+
+Standardization transforms values using:
+
+z=\frac{x-\mu}{\sigma}
+
+Where:
+
+x = Original value
+\mu = Mean
+\sigma = Standard deviation
+Python Example
+import pandas as pd
+from sklearn.preprocessing import StandardScaler
+ 
+df = pd.DataFrame({
+    "Temperature": [30, 40, 50],
+    "Operating_Hours": [100, 500, 900]
+})
+ 
+scaler = StandardScaler()
+ 
+scaled = scaler.fit_transform(df)
+ 
+print(scaled)
+Explanation
+scaler = StandardScaler()
+
+Creates a scaler.
+
+scaler.fit_transform(df)
+
+Performs two operations:
+
+fit() learns the mean and standard deviation.
+transform() uses those values to scale the data.
+
+For this example, each resulting feature has a mean close to zero.
+
+3. Min-Max Scaling
+
+Min-Max Scaling transforms values into a specified range, commonly 0 to 1.
+
+Formula
+x'=\frac{x-x_{\min}}{x_{\max}-x_{\min}}
+Example
+from sklearn.preprocessing import MinMaxScaler
+ 
+scaler = MinMaxScaler()
+ 
+scaled = scaler.fit_transform(df)
+ 
+print(scaled)
+
+Expected output:
+
+[[0.  0. ]
+ [0.5 0.5]
+ [1.  1. ]]
+4. Critical Rule: Prevent Data Leakage
+
+Never fit your scaler on the entire dataset before splitting into training and test sets.
+
+Correct approach:
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+ 
+scaler = StandardScaler()
+ 
+X_train_scaled = scaler.fit_transform(X_train)
+ 
+X_test_scaled = scaler.transform(X_test)
+
+Notice:
+
+fit_transform(X_train)
+
+learns scaling parameters from training data.
+
+But:
+
+transform(X_test)
+
+uses those existing parameters without learning from the test data.
+
+This helps prevent data leakage.
