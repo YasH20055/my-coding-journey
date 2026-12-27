@@ -1,0 +1,93 @@
+ML Preprocessing: Lesson 16
+ColumnTransformer in Scikit-Learn
+
+You've already been introduced to:
+
+Train-test splitting
+Missing-value handling
+Categorical encoding
+Feature scaling
+
+Now we'll combine these concepts.
+
+1. What is ColumnTransformer?
+
+Imagine a robotics dataset containing:
+
+Temperature: Numerical
+Battery: Numerical
+Robot_Type: Categorical
+
+We want to apply different preprocessing operations to different columns.
+
+ColumnTransformer allows us to do exactly that, combining the transformed columns into one feature set.
+
+2. Practical Example
+import pandas as pd
+ 
+df = pd.DataFrame({
+    "Temperature": [30, 40, 50],
+    "Battery": [90, 70, 50],
+    "Robot_Type": ["Drone", "Rover", "Drone"]
+})
+ 
+Step 1: Import the tools
+from sklearn.compose import ColumnTransformer
+from sklearn.preprocessing import StandardScaler, OneHotEncoder
+ 
+Step 2: Create the transformer
+preprocessor = ColumnTransformer(
+    transformers=[
+        ("num", StandardScaler(), ["Temperature", "Battery"]),
+        ("cat", OneHotEncoder(sparse_output=False), ["Robot_Type"])
+    ]
+)
+Understand each part
+
+Numerical columns:
+
+("num", StandardScaler(), ["Temperature", "Battery"])
+
+This applies standardization to temperature and battery readings.
+
+Categorical column:
+
+("cat", OneHotEncoder(sparse_output=False), ["Robot_Type"])
+
+This converts robot types into numerical indicator columns.
+
+OneHotEncoder creates binary features representing categories.
+
+3. Transform the Dataset
+result = preprocessor.fit_transform(df)
+ 
+print(result)
+
+Expected output:
+
+[[-1.22474487  1.22474487  1.          0.        ]
+ [ 0.          0.          0.          1.        ]
+ [ 1.22474487 -1.22474487  1.          0.        ]]
+ 
+
+The columns represent:
+
+Scaled temperature
+Scaled battery
+Robot type: Drone
+Robot type: Rover
+
+The exact displayed precision may vary.
+
+Important: This example demonstrates preprocessing only. In a real ML workflow, fit the preprocessor using training data and transform test data separately.
+
+4. Why This Matters
+
+Without ColumnTransformer, you might manually:
+
+Select numerical columns.
+Scale numerical features.
+Encode categorical features.
+Combine the results.
+
+With ColumnTransformer, you define those operations in one reusable component.
