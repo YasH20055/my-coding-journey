@@ -1,0 +1,92 @@
+ML Preprocessing: Lesson 14
+Categorical Encoding
+
+You've learned about train-test splitting. Now let's understand how machine learning models handle categorical data.
+
+1. What is categorical data?
+
+Categorical data represents groups or labels rather than numerical measurements.
+
+Example:
+
+import pandas as pd
+ 
+df = pd.DataFrame({
+    "Robot": ["R1", "R2", "R3", "R4"],
+    "Type": ["Drone", "Rover", "Drone", "Arm"],
+    "Battery": [80, 65, 90, 75]
+})
+
+Here:
+
+Robot identifies individual robots.
+Type is a categorical feature.
+Battery is numerical.
+
+Many machine learning algorithms require categorical features to be converted into numerical representations.
+
+2. One-Hot Encoding
+
+One-hot encoding creates separate indicator columns for categories.
+
+Example:
+
+encoded = pd.get_dummies(
+    df,
+    columns=["Type"],
+    dtype=int
+)
+ 
+print(encoded)
+Output
+  Robot  Battery  Type_Arm  Type_Drone  Type_Rover
+0    R1       80         0           1           0
+1    R2       65         0           0           1
+2    R3       90         0           1           0
+3    R4       75         1           0           0
+How it works
+
+For the Type column:
+
+Arm gets its own column.
+Drone gets its own column.
+Rover gets its own column.
+
+Each row receives:
+
+1 for its category.
+0 for the other categories.
+
+This avoids assigning an artificial numerical order to categories.
+
+3. Ordinal Encoding
+
+Sometimes categories have a meaningful order.
+
+Example:
+
+Low < Medium < High
+
+We can represent them as:
+
+priority_map = {
+    "Low": 0,
+    "Medium": 1,
+    "High": 2
+}
+ 
+df["Priority_Code"] = df["Priority"].map(priority_map)
+
+This assumes the DataFrame contains a Priority column.
+
+Important: Don't use arbitrary integer codes for unordered categories such as robot type unless the chosen model or encoding method handles them appropriately.
+
+4. Avoid Data Leakage
+
+When training a real ML model:
+
+Split training and test data.
+Fit the encoder using training data.
+Transform training and test data using the fitted encoder.
+
+Later, we'll use Scikit-Learn's OneHotEncoder and ColumnTransformer to handle this properly.
