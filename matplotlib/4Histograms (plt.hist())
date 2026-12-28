@@ -1,0 +1,130 @@
+📊 Matplotlib: Lesson 4
+Histograms (plt.hist())
+
+Current roadmap: Matplotlib
+Previous lessons: Line plots, Bar charts, Scatter plots
+Today's topic: Histograms
+
+This is an important topic for your AI/ML and Robotics goals because it helps you understand how numerical data is distributed.
+
+1. What Is a Histogram?
+
+A histogram shows how frequently numerical values occur within different ranges.
+
+Imagine a robot collecting temperature readings:
+
+temperature = [30, 32, 35, 35, 36, 38, 40, 40, 42, 45]
+
+We want to understand:
+
+Which temperature ranges occur most frequently?
+Are most readings low or high?
+Are there unusually high readings?
+
+A histogram helps answer these questions.
+
+Histogram vs Bar Chart
+Bar Chart	Histogram
+Compares categories	Shows numerical distributions
+Uses categorical labels	Uses numerical intervals
+Bars are usually separated	Bars usually touch
+Example: Battery level by robot	Example: Distribution of temperatures
+2. Create Your First Histogram
+import matplotlib.pyplot as plt
+ 
+temperature = [30, 32, 35, 35, 36, 38, 40, 40, 42, 45]
+ 
+plt.hist(temperature)
+ 
+plt.show()
+Explanation
+plt.hist(temperature)
+
+Matplotlib groups numerical observations into intervals called bins and counts the observations in each interval.
+
+3. Understanding Bins
+
+Bins divide numerical data into ranges.
+
+For example, suppose we define:
+
+30–35
+35–40
+40–45
+
+The histogram counts how many readings fall into each range.
+
+In Matplotlib, we can specify the number of bins:
+
+plt.hist(temperature, bins=5)
+ 
+plt.show()
+Important
+bins=5
+
+Means the histogram uses five intervals.
+
+It does not mean each interval contains five values.
+
+4. Customize the Histogram
+plt.hist(
+    temperature,
+    bins=5,
+    color="skyblue",
+    edgecolor="black",
+    alpha=0.8
+)
+ 
+plt.title("Robot Temperature Distribution")
+plt.xlabel("Temperature (°C)")
+plt.ylabel("Frequency")
+ 
+plt.show()
+Parameters
+Parameter	Purpose
+bins	Number of intervals
+color	Bar color
+edgecolor	Bar border color
+alpha	Transparency
+density	Optional probability-density normalization
+5. Define Exact Bin Boundaries
+
+Sometimes we want full control over the intervals.
+
+plt.hist(
+    temperature,
+    bins=[30, 35, 40, 45, 50],
+    color="orange",
+    edgecolor="black"
+)
+ 
+plt.xlabel("Temperature (°C)")
+plt.ylabel("Frequency")
+plt.title("Robot Temperature Distribution")
+ 
+plt.show()
+
+This creates intervals:
+
+30 ≤ Temperature < 35
+35 ≤ Temperature < 40
+40 ≤ Temperature < 45
+45 ≤ Temperature ≤ 50
+
+Notice that the last interval includes its right endpoint.
+
+This follows Matplotlib's documented bin-boundary behavior.
+
+6. Why Histograms Matter in ML
+
+Suppose a dataset contains robot battery readings.
+
+A histogram might reveal:
+
+Most readings are concentrated around 70–90%.
+Very few readings are below 20%.
+Some measurements are unusually high or low.
+
+This helps us explore the dataset before building a model.
+
+However, a histogram alone cannot prove that an unusual value is a sensor error
