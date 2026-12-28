@@ -1,0 +1,106 @@
+Challenge 5: Generate the Final Robot Performance Report
+Current roadmap: Pandas
+Project: Robot Sensor Data Analysis
+
+We've reached the final stage of our Pandas project!
+
+Today we'll:
+
+Generate a robot performance summary.
+Count warning readings.
+Export the report to CSV.
+Verify the exported data.
+1. Generate the Performance Summary
+Continue using the cleaned df from our previous challenges.
+
+
+
+summary = df.groupby("Robot").agg(
+    Avg_Temperature=("Temperature", "mean"),
+    Min_Battery=("Battery", "min"),
+    Total_Distance=("Distance", "sum"),
+    Total_Readings=("Distance", "count")
+)
+ 
+print(summary)
+Expected Output
+
+
+       Avg_Temperature  Min_Battery  Total_Distance  Total_Readings
+Robot
+R1           36.666667         80              43               3
+R2           45.000000         40              85               3
+R3           40.000000         55              45               2
+2. Count Warning Readings
+In Challenge 4, we created a "Warning" column.
+
+It contains:
+
+"Warning"
+"Normal"
+Now count how many warning readings each robot has.
+
+
+
+warning_count = df.groupby("Robot")["Warning"].apply(
+    lambda x: (x == "Warning").sum()
+)
+ 
+print(warning_count)
+Expected Output
+
+
+Robot
+R1    0
+R2    1
+R3    0
+Name: Warning, dtype: int64
+Explanation
+
+
+x == "Warning"
+Creates Boolean values.
+
+
+
+.sum()
+Counts the True values.
+
+3. Add Warning Counts to the Summary
+
+
+summary["Warning_Count"] = warning_count
+ 
+print(summary)
+Final Report
+Robot	Avg Temperature	Min Battery	Total Distance	Readings	Warnings
+R1	36.67	80	43	3	0
+R2	45.00	40	85	3	1
+R3	40.00	55	45	2	0
+Observation: R2 has one warning reading under our example thresholds.
+
+4. Export the Report to CSV
+Now let's save the results.
+
+
+
+summary.to_csv("robot_report.csv")
+ 
+This creates a CSV file in your Python program's current working directory.
+
+Why CSV?
+CSV files are useful for:
+
+Sharing tabular data
+Loading data into other applications
+Storing analysis results
+Preparing data for later processing
+5. Verify the Export
+Read the CSV file back into Pandas.
+
+
+
+report = pd.read_csv("robot_report.csv")
+ 
+print(report)
+You should see the summary with "Robot" as a regular column.
