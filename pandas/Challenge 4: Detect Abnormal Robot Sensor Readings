@@ -1,0 +1,96 @@
+Challenge 4: Detect Abnormal Robot Sensor Readings
+
+Current roadmap: Pandas
+Project: Robot Sensor Data Analysis
+
+Today we'll use Boolean filtering, conditional logic, and NumPy to identify potentially abnormal sensor readings.
+
+1. Our Goal
+
+Suppose we define these monitoring rules:
+
+Sensor	Warning Condition
+Temperature	Greater than 45°C
+Battery	Less than 50%
+Distance	Greater than 30 meters
+
+These are example thresholds for our practice dataset, not verified safety limits for real robots.
+
+We want to identify readings that violate these conditions.
+
+2. Detect High Temperatures
+
+Continue using the cleaned df from Challenge 2.
+
+high_temp = df[df["Temperature"] > 45]
+ 
+print(high_temp)
+Expected Output
+  Robot  Temperature  Battery  Distance
+7    R2         48.0     40.0        35
+Explanation
+df["Temperature"] > 45
+ 
+
+Creates a Boolean condition.
+
+df[condition]
+
+Returns rows where the condition is True.
+
+3. Detect Low Battery
+low_battery = df[df["Battery"] < 50]
+ 
+print(low_battery)
+
+Expected result:
+
+  Robot  Temperature  Battery  Distance
+7    R2         48.0     40.0        35
+4. Combine Multiple Conditions
+
+Suppose we want readings where:
+
+Temperature > 45
+OR Battery < 50
+warning = df[
+    (df["Temperature"] > 45) |
+    (df["Battery"] < 50)
+]
+ 
+print(warning)
+Important Operators
+Operator	Meaning
+&	AND
+|	OR
+~	NOT
+
+Remember to place each condition inside parentheses.
+
+5. Create a Warning Column
+
+Instead of only filtering records, let's create a new column.
+
+import numpy as np
+ 
+df["Warning"] = np.where(
+    (df["Temperature"] > 45) |
+    (df["Battery"] < 50) |
+    (df["Distance"] > 30),
+    "Warning",
+    "Normal"
+)
+ 
+print(df)
+Expected Warning Results
+Robot	Temperature	Battery	Distance	Warning
+R1	35	90	10	Normal
+R2	42	75	20	Normal
+R1	38	85	15	Normal
+R3	40	60	25	Normal
+R2	45	75	30	Normal
+R3	40	55	20	Normal
+R1	37	80	18	Normal
+R2	48	40	35	Warning
+
+Notice that 45 and 30 do not trigger warnings because we used > rather than >=.
