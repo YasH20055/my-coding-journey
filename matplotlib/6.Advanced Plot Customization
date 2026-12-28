@@ -1,0 +1,198 @@
+📊 Matplotlib: Lesson 6
+Advanced Plot Customization
+Current roadmap: Matplotlib
+Previous lesson: Subplots
+Today's goal: Create professional-looking graphs.
+
+We'll learn five important techniques:
+
+Legends
+Grid customization
+Axis limits
+Line styles and markers
+Saving graphs
+1. Adding Legends
+Imagine comparing temperature readings from two robots.
+
+
+
+import matplotlib.pyplot as plt
+ 
+time = [1, 2, 3, 4, 5]
+ 
+robot1 = [30, 35, 40, 38, 45]
+robot2 = [28, 32, 36, 40, 42]
+ 
+plt.plot(time, robot1, label="Robot R1")
+plt.plot(time, robot2, label="Robot R2")
+ 
+plt.legend()
+plt.show()
+Explanation
+
+
+label="Robot R1"
+Assigns a name to the first line.
+
+
+
+plt.legend()
+ 
+Displays the labels.
+
+Matplotlib automatically collects labeled plot elements when creating a legend.
+matplotlib
+
+2. Customize the Grid
+
+
+plt.plot(time, robot1)
+ 
+plt.grid(
+    True,
+    color="gray",
+    linestyle="--",
+    alpha=0.5
+)
+ 
+plt.show()
+Parameters
+Parameter	Purpose
+color	Gridline color
+linestyle	Gridline pattern
+alpha	Transparency
+3. Set Axis Limits
+Sometimes we want to control the visible range.
+
+
+
+plt.plot(time, robot1)
+ 
+plt.xlim(0, 6)
+plt.ylim(20, 50)
+ 
+plt.show()
+Explanation
+
+
+plt.xlim(0, 6)
+Displays x-axis values between 0 and 6.
+
+
+
+plt.ylim(20, 50)
+Displays y-axis values between 20 and 50.
+
+Axis-limit methods control the visible range of a plot.
+matplotlib
+
+Important: Choose axis limits carefully. Truncating an axis can exaggerate differences.
+
+4. Customize Lines and Markers
+
+
+plt.plot(
+    time,
+    robot1,
+    color="red",
+    linestyle="--",
+    marker="o",
+    linewidth=2,
+    markersize=8,
+    label="Robot R1"
+)
+ 
+plt.legend()
+plt.show()
+Common Line Styles
+Style	Meaning
+"-"	Solid
+"--"	Dashed
+":"	Dotted
+"-."	Dash-dot
+Common Markers
+Marker	Shape
+"o"	Circle
+"s"	Square
+"^"	Triangle
+"x"	Cross
+"*"	Star
+5. Saving Graphs as Images
+This is especially useful for your future robotics projects and portfolio.
+
+
+
+plt.plot(time, robot1)
+ 
+plt.title("Robot Temperature")
+ 
+plt.savefig(
+    "robot_temperature.png",
+    dpi=300,
+    bbox_inches="tight"
+)
+ 
+plt.show()
+Explanation
+savefig()
+
+Saves the graph to a file.
+
+dpi=300
+
+Specifies the output resolution in dots per inch.
+
+bbox_inches="tight"
+
+Adjusts the saved bounding box to include the plot content more tightly.
+
+Matplotlib supports saving figures in formats such as PNG, PDF, and SVG.
+matplotlib
+
+6. Complete Practical Example
+Let's combine everything.
+
+
+
+import matplotlib.pyplot as plt
+ 
+time = [1, 2, 3, 4, 5]
+ 
+robot1 = [30, 35, 40, 38, 45]
+robot2 = [28, 32, 36, 40, 42]
+ 
+fig, ax = plt.subplots(figsize=(8, 5))
+ 
+ax.plot(
+    time,
+    robot1,
+    color="red",
+    marker="o",
+    linewidth=2,
+    label="Robot R1"
+)
+ 
+ax.plot(
+    time,
+    robot2,
+    color="blue",
+    marker="s",
+    linestyle="--",
+    linewidth=2,
+    label="Robot R2"
+)
+ 
+ax.set_title("Robot Temperature Comparison")
+ax.set_xlabel("Time (seconds)")
+ax.set_ylabel("Temperature (°C)")
+ 
+ax.set_xlim(0, 6)
+ax.set_ylim(20, 50)
+ 
+ax.grid(True, linestyle="--", alpha=0.5)
+ax.legend()
+ 
+fig.savefig("robot_comparison.png", dpi=300, bbox_inches="tight")
+ 
+plt.show()
+This creates a labeled comparison chart and saves it as an image.
