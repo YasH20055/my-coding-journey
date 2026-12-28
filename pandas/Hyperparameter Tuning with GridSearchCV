@@ -1,0 +1,171 @@
+Hyperparameter Tuning with GridSearchCV
+You've learned about overfitting, underfitting, and cross-validation.
+
+Now let's learn how to find better model settings automatically.
+
+1. What Is Hyperparameter Tuning?
+Machine learning models have two types of parameters.
+
+Model parameters: Learned automatically during training.
+
+Hyperparameters: Settings chosen before training.
+
+For example:
+
+
+
+model = DecisionTreeClassifier(max_depth=3)
+Here:
+
+
+
+max_depth=3
+is a hyperparameter.
+
+It controls the maximum depth of the decision tree.
+
+But how do we know whether 3 is the best value?
+
+That's where hyperparameter tuning comes in.
+
+2. What Is GridSearchCV?
+GridSearchCV tests combinations of specified hyperparameter values using cross-validation.
+
+It selects the combination with the best average cross-validation score.
+
+Example
+Suppose we want to test:
+
+
+
+max_depth = [2, 3, 5, 10]
+Instead of manually training four models, GridSearchCV evaluates these settings for us.
+
+3. Practical Python Example
+Step 1: Import Libraries
+
+
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split, GridSearchCV
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.metrics import accuracy_score
+Step 2: Load Dataset
+
+
+X, y = load_iris(return_X_y=True)
+Step 3: Split Data
+
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.2,
+    random_state=42,
+    stratify=y
+)
+Step 4: Create Model
+
+
+model = DecisionTreeClassifier(random_state=42)
+Step 5: Define Hyperparameters
+
+
+param_grid = {
+    "max_depth": [2, 3, 5, 10],
+    "min_samples_split": [2, 5, 10]
+}
+Explanation:
+
+max_depth: Maximum depth of the tree.
+min_samples_split: Minimum number of samples required to split an internal node.
+We have:
+
+4
+×
+3
+=
+12
+4×3=12
+12 hyperparameter combinations.
+
+With five-fold cross-validation:
+
+12
+×
+5
+=
+60
+12×5=60
+That's 60 cross-validation fits.
+
+4. Run GridSearchCV
+
+
+grid = GridSearchCV(
+    estimator=model,
+    param_grid=param_grid,
+    cv=5,
+    scoring="accuracy"
+)
+ 
+grid.fit(X_train, y_train)
+Explanation
+estimator=model: Model to optimize.
+param_grid: Hyperparameter combinations.
+cv=5: Five-fold cross-validation.
+scoring="accuracy": Metric used to compare settings.
+5. Find the Best Parameters
+
+
+print("Best Parameters:", grid.best_params_)
+ 
+print("Best CV Score:", grid.best_score_)
+Important
+
+
+grid.best_params_
+Returns the best hyperparameter combination found.
+
+
+
+grid.best_score_
+Returns its mean cross-validation score.
+
+The exact values depend on the dataset and search configuration.
+
+6. Evaluate on Test Data
+
+
+y_pred = grid.predict(X_test)
+ 
+accuracy = accuracy_score(y_test, y_pred)
+ 
+print("Test Accuracy:", accuracy)
+By default, GridSearchCV refits the best model on the complete training dataset.
+
+We then evaluate it using the untouched test dataset.
+
+Remember: Don't repeatedly tune your hyperparameters using test-set results.
+
+7. GridSearchCV vs RandomizedSearchCV
+Feature	GridSearchCV	RandomizedSearchCV
+Search method	Tests all specified combinations	Samples parameter combinations
+Number of trials	Determined by parameter grid	Controlled by n_iter
+Useful when	Search space is manageable	Search space is large
+Best result	Best tested combination	Best sampled combination
+Example:
+
+
+
+from sklearn.model_selection import RandomizedSearchCV
+ 
+random_search = RandomizedSearchCV(
+    estimator=model,
+    param_distributions=param_grid,
+    n_iter=5,
+    cv=5,
+    random_state=42
+)
+ 
+random_search.fit(X_train, y_train)
+This samples five parameter combinations from our search space.
