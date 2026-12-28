@@ -1,0 +1,103 @@
+Combining ColumnTransformer and Pipeline
+
+This is where the concepts you've studied start working together.
+
+🎯 Today's Goal
+
+Build a workflow that:
+
+Handles missing numerical values.
+Standardizes numerical features.
+Encodes categorical features.
+Trains a classification model.
+
+Scikit-Learn supports combining ColumnTransformer with Pipeline for datasets containing different feature types.
+
+1. Example: Robot Fault Prediction
+
+We'll use a small illustrative dataset.
+
+import pandas as pd
+import numpy as np
+ 
+df = pd.DataFrame({
+    "Temperature": [30, 35, np.nan, 45, 50, 55],
+    "Battery": [90, 85, 75, 65, 55, 45],
+    "Robot_Type": [
+        "Drone", "Rover", "Drone",
+        "Rover", "Drone", "Rover"
+    ],
+    "Fault": [0, 0, 0, 1, 1, 1]
+})
+Separate Features and Target
+X = df.drop(columns=["Fault"])
+y = df["Fault"]
+2. Create Numerical Preprocessing
+from sklearn.pipeline import Pipeline
+from sklearn.impute import SimpleImputer
+from sklearn.preprocessing import StandardScaler
+ 
+numeric_pipeline = Pipeline([
+    ("imputer", SimpleImputer(strategy="median")),
+    ("scaler", StandardScaler())
+])
+
+This pipeline:
+
+Replaces missing numerical values using the median.
+Standardizes numerical features.
+3. Create the ColumnTransformer
+from sklearn.compose import ColumnTransformer
+from sklearn.preprocessing import OneHotEncoder
+ 
+preprocessor = ColumnTransformer([
+    (
+        "numeric",
+        numeric_pipeline,
+        ["Temperature", "Battery"]
+    ),
+    (
+        "categorical",
+        OneHotEncoder(handle_unknown="ignore"),
+        ["Robot_Type"]
+    )
+])
+
+Here:
+
+Numerical columns use the numerical pipeline.
+Robot types use one-hot encoding.
+
+handle_unknown="ignore" allows the encoder to transform previously unseen categories without raising an unknown-category error.
+
+4. Create the Complete ML Pipeline
+from sklearn.linear_model import LogisticRegression
+ 
+model = Pipeline([
+    ("preprocessor", preprocessor),
+    ("classifier", LogisticRegression())
+])
+
+Now the workflow combines preprocessing and classification.
+
+5. Train the Model
+model.fit(X, y)
+
+This fits the preprocessing steps and trains the classifier.
+
+Make a Prediction
+new_robot = pd.DataFrame({
+    "Temperature": [42],
+    "Battery": [70],
+    "Robot_Type": ["Drone"]
+})
+ 
+prediction = model.predict(new_robot)
+ 
+print(prediction)
+
+The pipeline applies its fitted preprocessing steps before prediction.
+
+Important: This six-record dataset is only for learning the workflow. It cannot establish reliable real-world fault prediction performance.
+
+For proper evaluation, split the data first and fit the pipeline only on training data.
