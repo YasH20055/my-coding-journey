@@ -1,0 +1,172 @@
+Your First End-to-End ML Project
+Project: Iris Flower Classification
+
+We've introduced preprocessing, pipelines, cross-validation, hyperparameter tuning, and evaluation.
+
+Now we'll combine them into one working project.
+
+🎯 Project Goal
+Build a machine learning model that predicts the species of an iris flower using four measurements.
+
+We'll use Scikit-Learn's built-in Iris dataset.
+
+Step 1: Import Libraries
+
+
+import pandas as pd
+ 
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split, GridSearchCV
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import Pipeline
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score, classification_report
+Step 2: Load the Dataset
+
+
+iris = load_iris()
+ 
+df = pd.DataFrame(
+    iris.data,
+    columns=iris.feature_names
+)
+ 
+df["target"] = iris.target
+ 
+print(df.head())
+The dataset contains four measurement features and three flower classes.
+
+Step 3: Explore the Data
+
+
+print(df.shape)
+print(df.info())
+print(df.isna().sum())
+print(df.describe())
+What are we checking?
+
+Dataset size
+Column data types
+Missing values
+Statistical information
+Step 4: Separate Features and Target
+
+
+X = df.drop(columns=["target"])
+ 
+y = df["target"]
+Remember:
+
+X contains input features.
+y contains the values we want to predict.
+Step 5: Train-Test Split
+
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.2,
+    random_state=42,
+    stratify=y
+)
+Here:
+
+80% of the data is reserved for training.
+20% is reserved for testing.
+stratify=y helps preserve class proportions.
+Keeping test data separate is important for evaluating generalization.
+scikit-learn
+
+Step 6: Create a Pipeline
+
+
+pipeline = Pipeline([
+    ("scaler", StandardScaler()),
+    ("model", LogisticRegression(max_iter=1000))
+])
+This pipeline performs two operations:
+
+Standardizes the input features.
+Trains a logistic regression classifier.
+Using a pipeline keeps preprocessing together with model training.
+scikit-learn
+
+Step 7: Hyperparameter Tuning
+
+
+params = {
+    "model__C": [0.01, 0.1, 1, 10, 100]
+}
+Here, C controls the regularization strength of logistic regression.
+
+Smaller values mean stronger regularization.
+
+Now create GridSearchCV:
+
+
+
+grid = GridSearchCV(
+    estimator=pipeline,
+    param_grid=params,
+    cv=5,
+    scoring="accuracy"
+)
+ 
+grid.fit(X_train, y_train)
+Notice:
+
+
+
+"model__C"
+The double underscore allows us to access a model parameter inside the pipeline.
+
+GridSearchCV evaluates the specified parameter settings through cross-validation.
+scikit-learn
+
+Step 8: Check the Best Parameters
+
+
+print("Best Parameters:", grid.best_params_)
+ 
+print("Best CV Score:", grid.best_score_)
+This shows which C value performed best during cross-validation.
+
+Step 9: Evaluate the Model
+
+
+y_pred = grid.predict(X_test)
+ 
+print("Test Accuracy:", accuracy_score(y_test, y_pred))
+ 
+print(classification_report(y_test, y_pred))
+The classification report provides precision, recall, F1-score, and support for each class.
+scikit-learn
+
+Important: We haven't executed this project here, so I'm not claiming a particular accuracy result.
+
+Step 10: Make a New Prediction
+
+
+new_flower = pd.DataFrame(
+    [[5.1, 3.5, 1.4, 0.2]],
+    columns=iris.feature_names
+)
+ 
+prediction = grid.predict(new_flower)
+ 
+print("Predicted Species:", iris.target_names[prediction[0]])
+The trained pipeline processes the new measurements and predicts a flower species.
+
+🧠 What You've Built
+You now have the code for a complete ML workflow:
+
+Stage	Technique
+Dataset loading	Pandas + Scikit-Learn
+Data exploration	info(), describe()
+Feature selection	X, y
+Data splitting	train_test_split()
+Preprocessing	StandardScaler()
+Model training	LogisticRegression()
+Hyperparameter tuning	GridSearchCV()
+Evaluation	Accuracy, precision, recall, F1
+Prediction	predict()
