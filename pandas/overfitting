@@ -1,0 +1,128 @@
+Overfitting, Underfitting & Bias-Variance Tradeoff
+
+You've learned train-test splitting, model evaluation, and cross-validation.
+
+Now let's understand why a machine learning model performs well or poorly on unseen data.
+
+1. What is Underfitting?
+
+Underfitting happens when a model is too simple to learn important patterns in the dataset.
+
+Example
+
+Imagine predicting robot battery consumption.
+
+The actual relationship is complicated, but we use a very simple model that cannot capture it.
+
+Typical symptoms:
+
+Poor training accuracy
+Poor testing accuracy
+High bias
+How to improve it
+Use a more flexible model.
+Add useful features.
+Reduce excessive regularization.
+2. What is Overfitting?
+
+Overfitting happens when a model learns training-data details, including noise, that don't generalize well to new data.
+
+Example
+
+Suppose a robot fault-detection model achieves:
+
+Dataset	Accuracy
+Training	99%
+Testing	65%
+
+This large difference suggests possible overfitting.
+
+How to reduce overfitting
+Collect more representative training data.
+Apply regularization.
+Reduce model complexity.
+Use cross-validation for model selection.
+3. Bias-Variance Tradeoff
+
+Two important concepts:
+
+Bias: Error caused by overly restrictive assumptions.
+
+Variance: Sensitivity to changes in the training dataset.
+
+Property	Underfitting	Overfitting
+Bias	Usually high	Usually low
+Variance	Usually low	Usually high
+Training performance	Poor	Very good
+Testing performance	Poor	Often much worse than training
+
+The goal is to find a model that generalizes well, rather than simply maximizing training accuracy.
+
+4. Practical Python Example
+
+We'll use a decision tree to understand how model complexity affects performance.
+
+from sklearn.datasets import load_breast_cancer
+from sklearn.model_selection import train_test_split
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.metrics import accuracy_score
+ 
+# Load dataset
+X, y = load_breast_cancer(return_X_y=True)
+ 
+# Split dataset
+X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.2,
+    random_state=42,
+    stratify=y
+)
+ 
+# Create model
+model = DecisionTreeClassifier(
+    max_depth=2,
+    random_state=42
+)
+ 
+# Train model
+model.fit(X_train, y_train)
+ 
+# Predictions
+train_pred = model.predict(X_train)
+test_pred = model.predict(X_test)
+ 
+# Evaluate
+print("Training Accuracy:",
+      accuracy_score(y_train, train_pred))
+ 
+print("Testing Accuracy:",
+      accuracy_score(y_test, test_pred))
+Important Parameter
+max_depth=2
+
+This limits how deep the decision tree can grow.
+
+Very small depth may cause underfitting.
+Very large depth may cause overfitting.
+An appropriate depth balances model complexity and generalization.
+
+The best depth depends on the dataset.
+
+5. Experiment With Model Complexity
+
+Try:
+
+max_depth=1
+
+Then:
+
+max_depth=5
+
+Finally:
+
+max_depth=None
+
+Compare training and testing accuracy.
+
+Important: Don't choose the best depth based repeatedly on test-set performance. Use cross-validation on training data for model selection, then evaluate the selected model on the untouched test set.
