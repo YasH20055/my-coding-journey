@@ -1,0 +1,128 @@
+1. What Is Matplotlib?
+Matplotlib is a Python library used to visualize data through graphs and charts.
+
+It helps us understand numerical patterns visually.
+
+For your AI/ML and Robotics goals, we'll focus on:
+
+Line plots
+Bar charts
+Scatter plots
+Histograms
+Subplots
+Plot customization
+Visualizing Pandas DataFrames
+A practical robotics visualization project
+2. Your First Line Plot
+Imagine a robot recording its distance from an obstacle.
+
+
+
+import matplotlib.pyplot as plt
+ 
+time = [1, 2, 3, 4, 5]
+distance = [10, 15, 13, 20, 25]
+ 
+plt.plot(time, distance)
+ 
+plt.show()
+ 
+Explanation
+Step 1:
+
+
+
+import matplotlib.pyplot as plt
+Imports Matplotlib's plotting interface.
+
+Step 2:
+
+
+
+plt.plot(time, distance)
+Creates a line plot.
+
+time provides the x-axis values.
+distance provides the y-axis values.
+Step 3:
+
+
+
+plt.show()
+Displays the graph.
+
+These functions are part of Matplotlib's official pyplot interface.
+matplotlib
+
+3. Add a Title and Axis Labels
+A graph should clearly explain what its values represent.
+
+
+
+plt.plot(time, distance)
+ 
+plt.title("Robot Distance Monitoring")
+ 
+plt.xlabel("Time (seconds)")
+plt.ylabel("Distance (meters)")
+ 
+plt.show()
+What changed?
+Function	Purpose
+plt.title()	Adds a graph title
+plt.xlabel()	Labels the x-axis
+plt.ylabel()	Labels the y-axis
+plt.show()	Displays the graph
+4. Customize the Line
+We can change its appearance.
+
+
+
+plt.plot(
+    time,
+    distance,
+    color="red",
+    marker="o",
+    linestyle="--",
+    linewidth=2
+)
+ 
+plt.title("Robot Distance Monitoring")
+plt.xlabel("Time (seconds)")
+plt.ylabel("Distance (meters)")
+ 
+plt.grid(True)
+ 
+plt.show()
+Understanding the Parameters
+color="red": Makes the line red.
+marker="o": Displays circular markers.
+linestyle="--": Creates a dashed line.
+linewidth=2: Sets the line thickness.
+grid(True): Displays gridlines.
+5. Understanding Figure and Axes
+There are two important Matplotlib concepts:
+
+Figure: The complete drawing area.
+
+Axes: The region where your data is plotted.
+
+For example:
+
+
+
+fig, ax = plt.subplots()
+ 
+ax.plot(time, distance)
+ 
+ax.set_title("Robot Distance Monitoring")
+ax.set_xlabel("Time (seconds)")
+ax.set_ylabel("Distance (meters)")
+ 
+plt.show()
+This is called the object-oriented approach.
+
+Matplotlib's documentation recommends this approach for more flexible plotting.
+matplotlib
+
+We'll use both approaches while learning.
