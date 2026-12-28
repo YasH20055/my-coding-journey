@@ -1,0 +1,142 @@
+📊 Matplotlib: Lesson 7
+Pandas + Matplotlib Integration
+
+Current roadmap: Matplotlib
+Previous lesson: Plot customization
+Today's goal: Visualize Pandas DataFrames directly.
+
+This connects the two libraries you've been studying.
+
+1. Why Combine Pandas and Matplotlib?
+
+Pandas helps us:
+
+Load datasets
+Clean missing values
+Filter records
+Calculate statistics
+
+Matplotlib helps us visualize those results.
+
+Together, they let us move from raw data to useful graphs.
+
+2. Create a Robot Sensor DataFrame
+
+We'll use a small practice dataset.
+
+import pandas as pd
+import matplotlib.pyplot as plt
+ 
+df = pd.DataFrame({
+    "Time": [1, 2, 3, 4, 5],
+    "Temperature": [30, 35, 33, 40, 45],
+    "Battery": [100, 90, 80, 70, 60],
+    "Distance": [10, 15, 20, 25, 30]
+})
+ 
+print(df)
+ 
+Output
+   Time  Temperature  Battery  Distance
+0     1           30      100        10
+1     2           35       90        15
+2     3           33       80        20
+3     4           40       70        25
+4     5           45       60        30
+3. Plot DataFrame Columns
+plt.plot(
+    df["Time"],
+    df["Temperature"]
+)
+ 
+plt.title("Robot Temperature")
+plt.xlabel("Time")
+plt.ylabel("Temperature (°C)")
+ 
+plt.show()
+Explanation
+df["Time"]
+
+Provides the x-axis values.
+
+df["Temperature"]
+
+Provides the y-axis values.
+
+Notice that we don't need to convert the columns into Python lists.
+
+4. Plot Directly Using Pandas
+
+Pandas provides plotting methods that use Matplotlib by default.
+
+df.plot(
+    x="Time",
+    y="Temperature",
+    kind="line"
+)
+ 
+plt.show()
+
+This creates a line plot directly from the DataFrame.
+
+Common Plot Types
+Pandas Code	Graph
+df.plot(kind="line")	Line plot
+df.plot(kind="bar")	Bar chart
+df.plot(kind="scatter", x="Time", y="Battery")	Scatter plot
+df["Battery"].plot(kind="hist")	Histogram
+5. Plot Multiple Columns
+
+Suppose we want to compare battery and temperature trends.
+
+df.plot(
+    x="Time",
+    y=["Temperature", "Battery"],
+    figsize=(8, 5)
+)
+ 
+plt.title("Robot Sensor Monitoring")
+plt.xlabel("Time")
+plt.ylabel("Sensor Values")
+ 
+plt.grid(True)
+plt.show()
+
+Important: Temperature and battery have different units, so putting them on one y-axis can be misleading. Separate subplots are often clearer.
+
+6. Combine Pandas GroupBy with Matplotlib
+
+Imagine measurements from multiple robots.
+
+df = pd.DataFrame({
+    "Robot": ["R1", "R2", "R1", "R2", "R3", "R3"],
+    "Temperature": [30, 40, 35, 45, 38, 42]
+})
+Calculate Average Temperature
+avg_temp = df.groupby("Robot")["Temperature"].mean()
+ 
+print(avg_temp)
+
+Expected result:
+
+Robot
+R1    32.5
+R2    42.5
+R3    40.0
+Name: Temperature, dtype: float64
+Visualize the Results
+avg_temp.plot(
+    kind="bar",
+    color="skyblue",
+    edgecolor="black"
+)
+ 
+plt.title("Average Robot Temperature")
+plt.xlabel("Robot")
+plt.ylabel("Temperature (°C)")
+ 
+plt.show()
+
+This combines:
+
+Pandas aggregation → Matplotlib visualization
