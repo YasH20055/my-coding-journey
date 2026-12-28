@@ -1,0 +1,157 @@
+📊 Matplotlib: Lesson 8
+Final Project: Robot Sensor Monitoring Dashboard
+Current roadmap: Matplotlib
+Technologies: Python + Pandas + NumPy + Matplotlib
+Difficulty: Intermediate
+
+We've introduced the main Matplotlib concepts. Now it's time to combine them into a practical project.
+
+🎯 Project Goal
+Build a dashboard displaying:
+
+🌡️ Robot temperature over time
+🔋 Battery percentage over time
+📏 Distance measurements
+📊 Temperature distribution
+We'll use synthetic sensor data for learning, not actual robot measurements.
+
+Step 1: Create the Dataset
+Open VS Code and create:
+
+robot_dashboard.py
+
+
+
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+ 
+df = pd.DataFrame({
+    "Time": [1, 2, 3, 4, 5, 6, 7, 8],
+    "Temperature": [30, 32, 35, 38, 37, 42, 45, 48],
+    "Battery": [100, 95, 90, 85, 80, 75, 65, 55],
+    "Distance": [10, 15, 12, 20, 25, 22, 30, 35]
+})
+ 
+print(df)
+What we're doing
+Pandas stores our sensor measurements in a DataFrame.
+
+We'll use Matplotlib to visualize the columns.
+
+Step 2: Create the Dashboard Layout
+We need four graphs.
+
+
+
+fig, ax = plt.subplots(
+    2,
+    2,
+    figsize=(12, 8),
+    layout="constrained"
+)
+Explanation
+2, 2: Creates four plotting areas.
+figsize=(12, 8): Sets the figure dimensions.
+layout="constrained": Adjusts spacing to reduce overlapping labels.
+Matplotlib documents constrained layout as a way to manage spacing between multiple plots.
+matplotlib
+
+Step 3: Temperature Monitoring
+The top-left graph will display temperature over time.
+
+
+
+ax[0, 0].plot(
+    df["Time"],
+    df["Temperature"],
+    color="red",
+    marker="o"
+)
+ 
+ax[0, 0].set_title("Robot Temperature")
+ax[0, 0].set_xlabel("Time (seconds)")
+ax[0, 0].set_ylabel("Temperature (°C)")
+ax[0, 0].grid(True)
+Step 4: Battery Monitoring
+The top-right graph will display battery percentage.
+
+
+
+ax[0, 1].plot(
+    df["Time"],
+    df["Battery"],
+    color="green",
+    marker="s"
+)
+ 
+ax[0, 1].set_title("Robot Battery")
+ax[0, 1].set_xlabel("Time (seconds)")
+ax[0, 1].set_ylabel("Battery (%)")
+ax[0, 1].grid(True)
+Observation
+Battery decreases from 100% to 55% in our example.
+
+Step 5: Distance Monitoring
+The bottom-left graph will display distance measurements.
+
+
+
+ax[1, 0].bar(
+    df["Time"],
+    df["Distance"],
+    color="skyblue",
+    edgecolor="black"
+)
+ 
+ax[1, 0].set_title("Robot Distance")
+ax[1, 0].set_xlabel("Time (seconds)")
+ax[1, 0].set_ylabel("Distance (meters)")
+Here, each bar represents a distance reading at a particular timestamp.
+
+Step 6: Temperature Distribution
+The bottom-right graph will display a histogram.
+
+
+
+ax[1, 1].hist(
+    df["Temperature"],
+    bins=5,
+    color="orange",
+    edgecolor="black"
+)
+ 
+ax[1, 1].set_title("Temperature Distribution")
+ax[1, 1].set_xlabel("Temperature (°C)")
+ax[1, 1].set_ylabel("Frequency")
+This helps us examine how the temperature readings are distributed.
+
+Step 7: Add a Dashboard Title
+
+
+fig.suptitle(
+    "Robot Sensor Monitoring Dashboard",
+    fontsize=16,
+    fontweight="bold"
+)
+This adds a title above the entire figure.
+
+Step 8: Save the Dashboard
+
+
+fig.savefig(
+    "robot_dashboard.png",
+    dpi=300,
+    bbox_inches="tight"
+)
+ 
+plt.show()
+Expected Result
+Your program should display a dashboard containing four graphs:
+
+Top-left	Top-right
+Temperature line plot	Battery line plot
+Bottom-left	Bottom-right
+Distance bar chart	Temperature histogram
+The dashboard image will also be saved as robot_dashboard.png.
+
