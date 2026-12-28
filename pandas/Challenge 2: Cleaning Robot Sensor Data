@@ -1,0 +1,90 @@
+Challenge 2: Cleaning Robot Sensor Data
+Roadmap: Python → NumPy → Pandas (Current) → Matplotlib
+
+We're continuing the same robotics project, not switching topics.
+
+🎯 Today's Goal
+Learn to clean missing sensor readings without losing useful data.
+
+1. Our Existing Dataset
+Continue using the df from Challenge 1.
+
+It contains two missing values:
+
+One missing temperature reading.
+One missing battery reading.
+Step 1: Identify Missing Values
+
+
+print(df.isna().sum())
+Expected output:
+
+
+
+Robot          0
+Temperature    1
+Battery        1
+Distance       0
+dtype: int64
+ 
+2. Handle Missing Temperature
+Instead of deleting the entire row, we'll replace the missing temperature with the column's median.
+
+
+
+median_temp = df["Temperature"].median()
+ 
+df["Temperature"] = df["Temperature"].fillna(median_temp)
+Why Median?
+Median is often useful when numerical data contains unusually high or low values.
+
+For our dataset, the available temperatures are:
+
+
+
+35, 42, 38, 45, 40, 37, 48
+Sorted:
+
+
+
+35, 37, 38, 40, 42, 45, 48
+Therefore:
+
+M
+e
+d
+i
+a
+n
+=
+40
+Median=40
+The missing temperature becomes 40.
+
+3. Handle Missing Battery
+Now calculate the median battery value.
+
+
+
+median_battery = df["Battery"].median()
+Available battery readings:
+
+
+
+90, 75, 85, 60, 55, 80, 40
+Sorted:
+
+
+
+40, 55, 60, 75, 80, 85, 90
+Therefore:
+
+M
+e
+d
+i
+a
+n
+=
+75
+Median=75
