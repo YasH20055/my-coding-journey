@@ -1,0 +1,130 @@
+📊 Matplotlib: Lesson 5
+Subplots (plt.subplots())
+
+Current roadmap: Matplotlib
+Previous lesson: Histograms
+Today's topic: Displaying multiple graphs in one figure
+
+This is especially useful for your robotics projects because you can monitor several sensor measurements together.
+
+1. What Are Subplots?
+
+A subplot is an individual graph within a larger figure.
+
+Imagine monitoring a robot's:
+
+Temperature
+Battery percentage
+Distance from an obstacle
+
+Instead of opening three separate graphs, we can display them together.
+
+Matplotlib provides plt.subplots() to create a figure containing one or more plotting areas.
+
+2. Create Two Subplots
+import matplotlib.pyplot as plt
+ 
+time = [1, 2, 3, 4, 5]
+ 
+temperature = [30, 35, 33, 40, 45]
+battery = [90, 80, 70, 60, 50]
+ 
+fig, ax = plt.subplots(1, 2)
+ 
+ax[0].plot(time, temperature)
+ax[1].plot(time, battery)
+ 
+plt.show()
+Explanation
+fig, ax = plt.subplots(1, 2)
+
+Creates:
+
+1 row
+2 columns
+
+Therefore, we get two graphs side by side.
+
+Understanding ax
+ax[0]
+
+Represents the first subplot.
+
+ax[1]
+
+Represents the second subplot.
+
+3. Add Titles and Labels
+fig, ax = plt.subplots(1, 2, figsize=(10, 4))
+ 
+ax[0].plot(time, temperature, color="red")
+ax[0].set_title("Temperature")
+ax[0].set_xlabel("Time")
+ax[0].set_ylabel("Temperature (°C)")
+ 
+ax[1].plot(time, battery, color="green")
+ax[1].set_title("Battery")
+ax[1].set_xlabel("Time")
+ax[1].set_ylabel("Battery (%)")
+ 
+plt.show()
+ 
+New Concept: figsize
+figsize=(10, 4)
+
+Specifies the figure dimensions in inches:
+
+Width = 10 inches
+Height = 4 inches
+4. Create Four Subplots
+
+We can also create a 2 × 2 layout.
+
+fig, ax = plt.subplots(2, 2, figsize=(10, 8))
+
+Now we have four plotting areas.
+
+Accessing Each Subplot
+Position	Code
+Top-left	ax[0, 0]
+Top-right	ax[0, 1]
+Bottom-left	ax[1, 0]
+Bottom-right	ax[1, 1]
+
+For a 2 × 2 layout, Matplotlib returns a two-dimensional array of Axes objects.
+
+5. Practical Robotics Example
+import matplotlib.pyplot as plt
+ 
+time = [1, 2, 3, 4, 5]
+ 
+temperature = [30, 35, 33, 40, 45]
+battery = [90, 80, 70, 60, 50]
+distance = [10, 15, 12, 20, 25]
+ 
+fig, ax = plt.subplots(2, 2, figsize=(10, 8))
+ 
+# Temperature
+ax[0, 0].plot(time, temperature, color="red")
+ax[0, 0].set_title("Temperature")
+ 
+# Battery
+ax[0, 1].plot(time, battery, color="green")
+ax[0, 1].set_title("Battery")
+ 
+# Distance
+ax[1, 0].plot(time, distance, color="blue")
+ax[1, 0].set_title("Distance")
+ 
+# Temperature distribution
+ax[1, 1].hist(temperature, bins=5, color="orange")
+ax[1, 1].set_title("Temperature Distribution")
+ 
+plt.tight_layout()
+plt.show()
+What Does tight_layout() Do?
+plt.tight_layout()
+
+Adjusts spacing to reduce overlapping titles and labels.
+
+For new projects, Matplotlib also supports constrained layout, which is generally preferred for more complex layouts.
