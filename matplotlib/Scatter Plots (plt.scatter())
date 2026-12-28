@@ -1,0 +1,136 @@
+📊 Matplotlib: Lesson 3
+Scatter Plots (plt.scatter())
+
+Current roadmap: Matplotlib
+Previous lessons: Line plots ✅ | Bar charts ✅
+Today's topic: Scatter plots
+
+1. What Is a Scatter Plot?
+
+A scatter plot displays the relationship between two numerical variables using individual points.
+
+For example, imagine analyzing how robot temperature changes with operating time.
+
+Operating Hours	Temperature (°C)
+1	30
+2	35
+3	33
+4	40
+5	45
+6	48
+
+Each pair becomes one point on the graph.
+
+Scatter plots are useful for:
+
+Identifying patterns
+Finding possible correlations
+Detecting unusual observations
+Exploring datasets before ML training
+2. Create Your First Scatter Plot
+import matplotlib.pyplot as plt
+ 
+hours = [1, 2, 3, 4, 5, 6]
+temperature = [30, 35, 33, 40, 45, 48]
+ 
+plt.scatter(hours, temperature)
+ 
+plt.show()
+Explanation
+plt.scatter(hours, temperature)
+ 
+hours provides x-axis coordinates.
+temperature provides y-axis coordinates.
+Each matching pair creates one point.
+
+Matplotlib's scatter() function supports plotting points with customizable colors and sizes.
+
+3. Add Titles and Labels
+plt.scatter(hours, temperature)
+ 
+plt.title("Robot Temperature Analysis")
+plt.xlabel("Operating Hours")
+plt.ylabel("Temperature (°C)")
+ 
+plt.show()
+
+This makes the graph easier to interpret.
+
+4. Customize the Scatter Plot
+plt.scatter(
+    hours,
+    temperature,
+    color="red",
+    s=100,
+    alpha=0.7,
+    marker="o"
+)
+ 
+plt.title("Robot Temperature Analysis")
+plt.xlabel("Operating Hours")
+plt.ylabel("Temperature (°C)")
+plt.grid(True)
+ 
+plt.show()
+Parameters Explained
+Parameter	Meaning
+color	Point color
+s	Marker area in points²
+alpha	Transparency
+marker	Marker shape
+
+For example:
+
+alpha=0.7
+
+Makes the points partially transparent.
+
+5. Scatter Plot vs Line Plot
+
+This distinction is important.
+
+Line Plot
+plt.plot(hours, temperature)
+
+Connects points with lines.
+
+Useful for showing changes across an ordered sequence, such as time.
+
+Scatter Plot
+plt.scatter(hours, temperature)
+
+Displays individual observations without connecting them.
+
+Useful for examining relationships between numerical variables.
+
+Important: A visible relationship does not automatically prove that one variable causes the other.
+
+6. Using a Third Variable for Color
+
+Suppose we also have battery readings:
+
+battery = [90, 85, 75, 65, 50, 40]
+
+We can represent battery levels through color.
+
+plt.scatter(
+    hours,
+    temperature,
+    c=battery,
+    cmap="viridis",
+    s=100
+)
+ 
+plt.colorbar(label="Battery (%)")
+ 
+plt.xlabel("Operating Hours")
+plt.ylabel("Temperature (°C)")
+plt.title("Robot Sensor Analysis")
+ 
+plt.show()
+Explanation
+c=battery assigns numerical values to point colors.
+cmap="viridis" specifies the color map.
+plt.colorbar() displays the color scale.
+
+This allows us to visualize three variables in one graph.
