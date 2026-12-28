@@ -1,0 +1,129 @@
+Model Evaluation: Accuracy, Precision, Recall and F1-Score
+
+You've been introduced to preprocessing pipelines. Now let's learn how to determine whether a trained model actually performs well.
+
+This is especially important for your AI/ML and Robotics career.
+
+1. Why Model Evaluation Matters
+
+Imagine a robot fault-detection model.
+
+It predicts:
+
+0 = Normal
+1 = Fault
+
+A model might predict most robots correctly but still miss important faults.
+
+That's why we need more than one evaluation metric. Scikit-Learn provides metrics for measuring different aspects of classification performance.
+
+2. Understanding the Confusion Matrix
+
+For binary classification, there are four possible outcomes.
+
+Actual	Predicted	Result
+Fault	Fault	True Positive (TP)
+Normal	Fault	False Positive (FP)
+Fault	Normal	False Negative (FN)
+Normal	Normal	True Negative (TN)
+Important
+
+For a robot fault-detection system:
+
+False Positive: The model reports a fault when the robot is normal.
+False Negative: The model misses a real fault.
+
+A confusion matrix counts these outcomes.
+
+3. Accuracy
+
+Accuracy measures the proportion of correct predictions.
+
+Accuracy=\frac{TP+TN}{TP+TN+FP+FN}
+
+Suppose:
+
+TP = 40
+TN = 50
+FP = 5
+FN = 5
+
+Then:
+
+Accuracy=\frac{40+50}{100}=0.90
+
+Accuracy = 90%
+
+However, accuracy alone can be misleading when one class is much more common than another.
+
+4. Precision
+
+Precision answers:
+
+Of all robots predicted to have faults, how many actually had faults?
+
+Precision=\frac{TP}{TP+FP}
+
+Using our example:
+
+Precision=\frac{40}{40+5}=0.8889
+
+Precision ≈ 88.89%
+
+High precision means fewer false alarms among positive predictions.
+
+5. Recall
+
+Recall answers:
+
+Of all robots that actually had faults, how many did the model detect?
+
+Recall=\frac{TP}{TP+FN}
+Recall=\frac{40}{40+5}=0.8889
+
+Recall ≈ 88.89%
+
+For safety-related fault detection, recall can be particularly important because missed faults may have serious consequences. The appropriate tradeoff depends on the application.
+
+6. F1-Score
+
+F1-score combines precision and recall using their harmonic mean.
+
+F1=2\times\frac{Precision\times Recall}{Precision+Recall}
+
+For our example:
+
+F1\approx0.8889
+
+F1 ≈ 88.89%
+
+Scikit-Learn defines F1 using precision and recall, with a best value of 1 and worst value of 0.
+
+7. Calculate Metrics Using Python
+from sklearn.metrics import (
+    accuracy_score,
+    precision_score,
+    recall_score,
+    f1_score,
+    confusion_matrix
+)
+ 
+y_true = [1, 0, 1, 0, 1, 0]
+y_pred = [1, 0, 0, 0, 1, 1]
+ 
+print("Accuracy:", accuracy_score(y_true, y_pred))
+print("Precision:", precision_score(y_true, y_pred))
+print("Recall:", recall_score(y_true, y_pred))
+print("F1:", f1_score(y_true, y_pred))
+print("Confusion Matrix:")
+print(confusion_matrix(y_true, y_pred))
+Expected Output
+Accuracy: 0.6666666666666666
+Precision: 0.6666666666666666
+Recall: 0.6666666666666666
+F1: 0.6666666666666666
+Confusion Matrix:
+[[2 1]
+ [1 2]]
+
+These are illustrative predictions, not results from a trained model.
