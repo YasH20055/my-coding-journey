@@ -1,0 +1,122 @@
+📊 Matplotlib: Lesson 2
+Bar Charts (plt.bar())
+Current roadmap: Matplotlib ✅
+Previous lesson: Line plots
+Today's lesson: Bar charts
+
+1. What Is a Bar Chart?
+A bar chart compares numerical values across different categories.
+
+For example, suppose three robots have different battery levels.
+
+Robot	Battery (%)
+R1	80
+R2	60
+R3	90
+We can represent these values using bars.
+
+2. Create Your First Bar Chart
+
+
+import matplotlib.pyplot as plt
+ 
+robots = ["R1", "R2", "R3"]
+battery = [80, 60, 90]
+ 
+plt.bar(robots, battery)
+ 
+plt.show()
+Explanation
+
+
+plt.bar(robots, battery)
+robots provides the categories on the x-axis.
+battery determines the height of each bar.
+Matplotlib's bar() function creates vertical bars using category positions and numerical heights.
+matplotlib
+
+3. Add Labels and a Title
+
+
+plt.bar(robots, battery)
+ 
+plt.title("Robot Battery Levels")
+plt.xlabel("Robot ID")
+plt.ylabel("Battery (%)")
+ 
+plt.show()
+Now the graph clearly explains what the values represent.
+
+4. Customize Bar Colors
+
+
+plt.bar(
+    robots,
+    battery,
+    color=["green", "orange", "blue"],
+    width=0.5
+)
+ 
+plt.title("Robot Battery Levels")
+plt.xlabel("Robot ID")
+plt.ylabel("Battery (%)")
+ 
+plt.show()
+New Parameters
+Parameter	Purpose
+color	Changes bar colors
+width	Controls bar width
+edgecolor	Changes border color
+linewidth	Controls border thickness
+5. Display Values Above Bars
+Sometimes we want to display the actual numbers above each bar.
+
+
+
+fig, ax = plt.subplots()
+ 
+bars = ax.bar(robots, battery)
+ 
+ax.bar_label(bars)
+ 
+ax.set_title("Robot Battery Levels")
+ax.set_xlabel("Robot ID")
+ax.set_ylabel("Battery (%)")
+ 
+plt.show()
+Explanation
+
+
+bars = ax.bar(robots, battery)
+Creates the bars.
+
+
+
+ax.bar_label(bars)
+Displays their numerical values.
+
+Matplotlib provides bar_label() specifically for labeling bars.
+matplotlib
+
+6. Horizontal Bar Charts
+We can also create horizontal bars.
+
+
+
+plt.barh(robots, battery)
+ 
+plt.title("Robot Battery Levels")
+plt.xlabel("Battery (%)")
+plt.ylabel("Robot ID")
+ 
+plt.show()
+Remember
+
+
+plt.bar()
+Creates vertical bars.
+
+
+
+plt.barh()
+Creates horizontal bars.
