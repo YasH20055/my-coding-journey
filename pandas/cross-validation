@@ -1,0 +1,113 @@
+Cross-Validation (K-Fold)
+
+You've learned about train-test splitting and model evaluation. Now we'll explore a more reliable way to evaluate models.
+
+1. What is Cross-Validation?
+
+With a normal train-test split, we evaluate the model using one particular division of the dataset.
+
+But what if that split gives unusually good or bad results?
+
+Cross-validation evaluates a model across multiple training and validation splits.
+
+Scikit-Learn supports this through tools such as cross_val_score() and KFold.
+
+2. Understanding K-Fold Cross-Validation
+
+Suppose we have 100 samples.
+
+With 5-fold cross-validation:
+
+Divide the data into five groups.
+Train using four groups.
+Validate using the remaining group.
+Repeat until every group has been used for validation.
+
+Each sample gets an opportunity to appear in a validation fold.
+
+Example
+Fold	Training Samples	Validation Samples
+1	80	20
+2	80	20
+3	80	20
+4	80	20
+5	80	20
+
+The model is fitted separately for each fold.
+
+3. Practical Python Example
+
+Let's use Scikit-Learn's built-in Iris dataset.
+
+from sklearn.datasets import load_iris
+from sklearn.model_selection import cross_val_score
+from sklearn.linear_model import LogisticRegression
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+ 
+X, y = load_iris(return_X_y=True)
+ 
+model = make_pipeline(
+    StandardScaler(),
+    LogisticRegression(max_iter=1000)
+)
+ 
+scores = cross_val_score(
+    model,
+    X,
+    y,
+    cv=5,
+    scoring="accuracy"
+)
+ 
+print(scores)
+print("Mean Accuracy:", scores.mean())
+Explanation
+
+cv=5
+
+Uses five cross-validation folds.
+
+scoring="accuracy"
+
+Evaluates classification accuracy.
+
+scores.mean()
+
+Calculates the average accuracy across the folds.
+
+cross_val_score() returns one evaluation score per fold.
+
+4. Why Use a Pipeline?
+
+Notice:
+
+model = make_pipeline(
+    StandardScaler(),
+    LogisticRegression()
+)
+ 
+
+The scaler is included inside the pipeline.
+
+This allows scaling parameters to be learned separately within each training fold, helping prevent data leakage.
+
+Important: Don't scale the entire dataset before performing cross-validation.
+
+5. Stratified K-Fold
+
+For classification problems, preserving the class proportions across folds can be useful.
+
+Scikit-Learn provides:
+
+from sklearn.model_selection import StratifiedKFold
+
+Example:
+
+cv = StratifiedKFold(
+    n_splits=5,
+    shuffle=True,
+    random_state=42
+)
+
+Stratified K-Fold aims to preserve class proportions across folds.
