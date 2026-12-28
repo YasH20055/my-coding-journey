@@ -1,0 +1,147 @@
+Challenge 3: Robot Performance Analysis
+Current roadmap topic: Pandas ✅
+Project: Robot Sensor Data Analysis
+
+We've already covered:
+
+Dataset inspection
+Missing-value handling
+Now we'll analyze robot performance using groupby() and agg().
+
+1. Our Goal
+We have sensor readings from three robots:
+
+R1
+R2
+R3
+We want to calculate:
+
+Average temperature of each robot.
+Minimum battery reading of each robot.
+Total distance recorded by each robot.
+These statistics will help us summarize the dataset.
+
+2. Grouping Data
+Continue using the cleaned df from Challenge 2.
+
+
+
+result = df.groupby("Robot")["Temperature"].mean()
+ 
+print(result)
+Expected Output
+
+
+Robot
+R1    36.666667
+R2    45.000000
+R3    40.000000
+Name: Temperature, dtype: float64
+Explanation
+For R1:
+
+A
+v
+e
+r
+a
+g
+e
+=
+35
++
+38
++
+37
+3
+Average= 
+3
+35+38+37
+​
+ 
+=
+36.67
+=36.67
+For R2:
+
+A
+v
+e
+r
+a
+g
+e
+=
+42
++
+45
++
+48
+3
+=
+45
+Average= 
+3
+42+45+48
+​
+ =45
+For R3:
+
+A
+v
+e
+r
+a
+g
+e
+=
+40
++
+40
+2
+=
+40
+Average= 
+2
+40+40
+​
+ =40
+3. Multiple Aggregations
+Instead of calculating each statistic separately, we can use agg().
+
+
+
+summary = df.groupby("Robot").agg(
+    Avg_Temperature=("Temperature", "mean"),
+    Min_Battery=("Battery", "min"),
+    Total_Distance=("Distance", "sum")
+)
+ 
+print(summary)
+Expected Output
+
+
+       Avg_Temperature  Min_Battery  Total_Distance
+Robot
+R1           36.666667         80              43
+R2           45.000000         40              85
+R3           40.000000         55              45
+ 
+Understanding the Code
+groupby("Robot")
+
+Groups rows according to robot ID.
+
+("Temperature", "mean")
+
+Calculates average temperature.
+
+("Battery", "min")
+
+Finds the lowest battery reading.
+
+("Distance", "sum")
+
+Calculates the sum of recorded distances.
+
+Note that total distance here means the sum of the recorded values. If these were cumulative odometer readings, summing them would not represent actual distance traveled.
