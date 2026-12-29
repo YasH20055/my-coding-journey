@@ -1,0 +1,130 @@
+1. What Is Scikit-Learn?
+Scikit-Learn is a Python machine learning library that supports supervised and unsupervised learning.
+
+It provides tools for:
+
+Training machine learning models
+Preprocessing datasets
+Classification and regression
+Evaluating model performance
+Cross-validation and hyperparameter tuning
+These are core capabilities documented by Scikit-Learn.
+scikit-learn
+
+2. Understanding .fit() and .predict()
+You've already seen these methods.
+
+Now let's understand what they actually do.
+
+.fit()
+
+
+model.fit(X_train, y_train)
+Trains a model using the supplied features and target values.
+
+.predict()
+
+
+predictions = model.predict(X_test)
+Uses the trained model to predict target values for new samples.
+
+Scikit-Learn uses this common estimator interface across many algorithms.
+scikit-learn
+
+3. Our First Algorithm: K-Nearest Neighbors
+Let's study K-Nearest Neighbors (KNN).
+
+What Is KNN?
+KNN predicts a class by examining nearby training examples.
+
+Imagine a robot classifying obstacles based on sensor measurements.
+
+Suppose the nearest three labeled observations are:
+
+Neighbor	Class
+1	Obstacle
+2	Obstacle
+3	Clear
+KNN with k=3 and uniform voting predicts:
+
+Obstacle, because two of the three neighbors belong to that class.
+
+Scikit-Learn implements this algorithm through KNeighborsClassifier.
+scikit-learn
+
+4. Practical Python Example
+We'll use the built-in Iris dataset.
+
+
+
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import make_pipeline
+from sklearn.metrics import accuracy_score
+ 
+# Load dataset
+X, y = load_iris(return_X_y=True)
+ 
+# Split dataset
+X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.2,
+    random_state=42,
+    stratify=y
+)
+ 
+# Create model with preprocessing
+model = make_pipeline(
+    StandardScaler(),
+    KNeighborsClassifier(n_neighbors=3)
+)
+ 
+# Train
+model.fit(X_train, y_train)
+ 
+# Predict
+predictions = model.predict(X_test)
+ 
+# Evaluate
+print("Accuracy:", accuracy_score(y_test, predictions))
+Understanding the Code
+StandardScaler()
+
+Standardizes numerical features before KNN calculates distances.
+
+n_neighbors=3
+
+Uses three nearby training examples to make a prediction.
+
+accuracy_score()
+
+Calculates the proportion of correct classifications.
+
+We haven't executed this code here, so I'm not claiming a particular accuracy result.
+
+5. Understanding the Mathematics
+KNN commonly uses Euclidean distance.
+
+For two points:
+
+A=(x_1,y_1)
+B=(x_2,y_2)
+The distance is:
+
+\boxed{d=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}}
+Example
+Suppose:
+
+A=(2,3)
+B=(5,7)
+Then:
+
+d=\sqrt{(5-2)^2+(7-3)^2}
+=\sqrt{9+16}
+=\sqrt{25}
+\boxed{d=5}
+KNN can use this distance to identify nearby observations.
+
