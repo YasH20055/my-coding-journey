@@ -1,0 +1,154 @@
+🚀 Scikit-Learn: Lesson 5
+Comparing Machine Learning Algorithms
+
+We've introduced four classification algorithms:
+
+K-Nearest Neighbors (KNN)
+Decision Tree
+Random Forest
+Support Vector Machine (SVM)
+
+Now we'll learn how to compare them fairly.
+
+1. Why Compare Models?
+
+Different algorithms can perform differently on the same dataset.
+
+For example:
+
+Algorithm	Strength
+KNN	Simple distance-based classification
+Decision Tree	Interpretable decision rules
+Random Forest	Combines multiple decision trees
+SVM	Supports linear and nonlinear boundaries
+
+There is no single algorithm that performs best on every dataset.
+
+2. Load the Dataset
+
+We'll use the Iris dataset.
+
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+ 
+X, y = load_iris(return_X_y=True)
+ 
+X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.2,
+    random_state=42,
+    stratify=y
+)
+
+All models will use the same training and testing data.
+
+3. Import the Algorithms
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.svm import SVC
+ 
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.metrics import accuracy_score
+4. Create the Models
+models = {
+    "KNN": make_pipeline(
+        StandardScaler(),
+        KNeighborsClassifier(n_neighbors=5)
+    ),
+ 
+    "Decision Tree": DecisionTreeClassifier(
+        max_depth=3,
+        random_state=42
+    ),
+ 
+    "Random Forest": RandomForestClassifier(
+        n_estimators=100,
+        random_state=42
+    ),
+ 
+    "SVM": make_pipeline(
+        StandardScaler(),
+        SVC(kernel="rbf", C=1.0)
+    )
+}
+ 
+Why Scale KNN and SVM?
+
+Both algorithms can be sensitive to differences in numerical feature scales.
+
+Decision Trees and Random Forests generally don't require standardization.
+
+5. Train and Evaluate Every Model
+
+Instead of writing separate training code for each algorithm, use a loop.
+
+results = {}
+ 
+for name, model in models.items():
+ 
+    model.fit(X_train, y_train)
+ 
+    predictions = model.predict(X_test)
+ 
+    accuracy = accuracy_score(y_test, predictions)
+ 
+    results[name] = accuracy
+ 
+    print(name, "Accuracy:", accuracy)
+Explanation
+for name, model in models.items():
+ 
+
+Iterates through the dictionary.
+
+model.fit(X_train, y_train)
+
+Trains each model.
+
+model.predict(X_test)
+
+Generates predictions.
+
+accuracy_score(y_test, predictions)
+
+Calculates test accuracy.
+
+6. Visualize the Comparison
+
+Now let's use Matplotlib.
+
+import matplotlib.pyplot as plt
+ 
+plt.bar(
+    results.keys(),
+    results.values(),
+    color=["blue", "green", "orange", "red"]
+)
+ 
+plt.title("ML Algorithm Comparison")
+plt.xlabel("Algorithm")
+plt.ylabel("Test Accuracy")
+ 
+plt.ylim(0, 1)
+ 
+plt.show()
+
+This creates a bar chart comparing the models.
+
+7. Important: Fair Model Selection
+
+The example above demonstrates how to compare model predictions.
+
+However, we shouldn't repeatedly choose and tune models using test-set accuracy.
+
+A better workflow is:
+
+Reserve an untouched test set.
+Use cross-validation on training data to compare models.
+Select the preferred model.
+Evaluate it once on the test set.
+
+This reduces the risk of overfitting model-selection decisions to the test data.
