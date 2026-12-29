@@ -1,0 +1,136 @@
+🚀 Scikit-Learn: Lesson 6
+Practical Project: End-to-End Classification
+
+Current roadmap: Scikit-Learn
+Project: Wine Classification
+Difficulty: Intermediate
+
+You've already been introduced to KNN, Decision Trees, Random Forest, SVM, preprocessing, and model evaluation.
+
+Now let's combine those skills in a project using a dataset other than Iris.
+
+🎯 Project Objective
+
+Build a machine learning model that:
+
+Loads a dataset.
+Explores its features.
+Splits training and testing data.
+Creates a preprocessing pipeline.
+Tunes hyperparameters.
+Evaluates predictions.
+Produces a classification report.
+
+We'll use Scikit-Learn's built-in Wine dataset, which contains 178 samples, 13 numerical features, and 3 classes.
+
+Step 1: Import Libraries
+import pandas as pd
+ 
+from sklearn.datasets import load_wine
+from sklearn.model_selection import train_test_split, GridSearchCV
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import Pipeline
+from sklearn.svm import SVC
+from sklearn.metrics import accuracy_score, classification_report
+Step 2: Load the Dataset
+wine = load_wine(as_frame=True)
+ 
+X = wine.data
+y = wine.target
+ 
+print(X.head())
+print(X.shape)
+Explanation
+X contains the input features.
+y contains the target classes.
+as_frame=True provides the data in Pandas format.
+Step 3: Inspect the Data
+print(X.info())
+ 
+print(X.isna().sum())
+ 
+print(X.describe())
+ 
+print(y.value_counts())
+What are we checking?
+Column data types
+Missing values
+Numerical distributions
+Class counts
+
+Important: Always inspect the data before deciding which preprocessing operations are necessary.
+
+Step 4: Split the Dataset
+X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.2,
+    random_state=42,
+    stratify=y
+)
+
+This reserves approximately 20% of the observations for final testing.
+
+We won't use the test set during hyperparameter tuning.
+
+Step 5: Create a Pipeline
+pipeline = Pipeline([
+    ("scaler", StandardScaler()),
+    ("model", SVC())
+])
+Explanation
+
+The pipeline performs two operations:
+
+Standardizes numerical features.
+Trains an SVM classifier.
+
+Keeping preprocessing inside the pipeline helps ensure that scaling is learned separately within cross-validation training folds.
+
+Step 6: Define Hyperparameters
+params = {
+    "model__C": [0.1, 1, 10],
+    "model__kernel": ["linear", "rbf"]
+}
+Explanation
+
+We're testing:
+
+Three values of C
+Two kernel types
+
+Total combinations:
+
+3\times2=\boxed{6}
+Step 7: Run GridSearchCV
+grid = GridSearchCV(
+    estimator=pipeline,
+    param_grid=params,
+    cv=5,
+    scoring="accuracy"
+)
+ 
+grid.fit(X_train, y_train)
+
+GridSearchCV evaluates the specified hyperparameter combinations using cross-validation and refits the selected estimator by default.
+
+Check Results
+print("Best Parameters:", grid.best_params_)
+ 
+print("Best CV Accuracy:", grid.best_score_)
+Step 8: Evaluate on Test Data
+predictions = grid.predict(X_test)
+ 
+accuracy = accuracy_score(y_test, predictions)
+ 
+print("Test Accuracy:", accuracy)
+ 
+print(classification_report(
+    y_test,
+    predictions,
+    target_names=wine.target_names
+))
+
+The classification report provides precision, recall, F1-score, and support for each class.
+
+We haven't executed this project here, so the exact accuracy is not being claimed.
