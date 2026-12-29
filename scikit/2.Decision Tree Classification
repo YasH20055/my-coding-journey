@@ -1,0 +1,220 @@
+🌳 Scikit-Learn: Lesson 2
+Decision Tree Classification
+
+Current roadmap: Scikit-Learn
+Previous lesson: K-Nearest Neighbors (KNN)
+Today's topic: Decision Trees
+
+Decision Trees are useful for learning how machine learning models make decisions using rules.
+
+1. What Is a Decision Tree?
+
+A Decision Tree is a supervised machine learning algorithm used for:
+
+Classification
+Regression
+
+It learns decision rules from the training data to predict an output.
+
+Example: Robot Battery Monitoring
+
+Imagine we want to classify robot battery levels.
+
+Battery (%)	Status
+90	Good
+75	Good
+55	Medium
+40	Medium
+20	Low
+10	Low
+
+A simplified decision system might use these rules:
+
+Rule 1: If battery < 30%, classify it as Low.
+
+Rule 2: Otherwise, if battery < 60%, classify it as Medium.
+
+Rule 3: Otherwise, classify it as Good.
+
+These are illustrative rules, not thresholds learned by a trained model.
+
+2. Important Decision Tree Terms
+Term	Meaning
+Root Node	First decision in the tree
+Internal Node	A decision based on a feature
+Branch	Result of a decision
+Leaf Node	Final prediction
+Depth	Number of decision levels along a path
+Example
+
+Suppose a model checks:
+
+if battery < 30:
+    status = "Low"
+elif battery < 60:
+    status = "Medium"
+else:
+    status = "Good"
+
+This illustrates the type of conditional logic a Decision Tree can learn.
+
+Unlike this manually written example, an actual Decision Tree learns its split thresholds from training data.
+
+3. How Does a Decision Tree Learn?
+
+A Decision Tree repeatedly selects feature splits to separate training examples into groups.
+
+Two common splitting criteria are:
+
+Gini Impurity
+Entropy
+
+Scikit-Learn's DecisionTreeClassifier supports both.
+
+Gini Impurity
+
+The formula is:
+
+\boxed{Gini=1-\sum_{i=1}^{C}p_i^2}
+
+Where:
+
+C = Number of classes
+p_i = Proportion of samples belonging to class i
+Example
+
+Suppose a node contains:
+
+6 Normal robots
+4 Faulty robots
+
+Total = 10
+
+Therefore:
+
+p_{Normal}=\frac{6}{10}=0.6
+p_{Fault}=\frac{4}{10}=0.4
+
+Now:
+
+Gini=1-(0.6^2+0.4^2)
+=1-(0.36+0.16)
+\boxed{Gini=0.48}
+
+A Gini impurity of zero means the node contains samples from only one class.
+
+4. Python Implementation
+
+Let's train a Decision Tree using the Iris dataset.
+
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.metrics import accuracy_score
+ 
+# Load dataset
+X, y = load_iris(return_X_y=True)
+ 
+# Split dataset
+X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.2,
+    random_state=42,
+    stratify=y
+)
+ 
+# Create model
+model = DecisionTreeClassifier(
+    max_depth=3,
+    random_state=42
+)
+ 
+# Train model
+model.fit(X_train, y_train)
+ 
+# Predict
+predictions = model.predict(X_test)
+ 
+# Evaluate
+print("Accuracy:", accuracy_score(y_test, predictions))
+Explanation
+
+max_depth=3
+
+Limits the maximum depth of the Decision Tree.
+
+random_state=42
+
+Helps make model training reproducible.
+
+fit()
+
+Learns decision rules from training data.
+
+predict()
+
+Uses those learned rules to classify test samples.
+
+5. Visualize the Decision Tree
+
+This is where your Matplotlib knowledge becomes useful.
+
+import matplotlib.pyplot as plt
+from sklearn.tree import plot_tree
+ 
+iris = load_iris()
+ 
+plt.figure(figsize=(12, 8))
+ 
+plot_tree(
+    model,
+    feature_names=iris.feature_names,
+    class_names=iris.target_names,
+    filled=True,
+    rounded=True
+)
+ 
+plt.show()
+What Will You See?
+
+The visualization displays:
+
+Decision conditions
+Feature thresholds
+Sample counts
+Predicted classes
+Node impurity
+
+Scikit-Learn provides plot_tree() to visualize trained decision trees.
+
+6. Overfitting in Decision Trees
+
+Remember our previous lesson on overfitting?
+
+Decision Trees can overfit when they become excessively complex.
+
+Example
+
+Suppose:
+
+Model	Training Accuracy	Test Accuracy
+Tree A	99%	70%
+Tree B	92%	90%
+
+Tree A shows a larger generalization gap.
+
+Tree B appears to generalize better on this particular test set.
+
+How to Control Tree Complexity
+DecisionTreeClassifier(
+    max_depth=3,
+    min_samples_split=5,
+    min_samples_leaf=2
+)
+Parameter	Purpose
+max_depth	Maximum tree depth
+min_samples_split	Minimum samples required to split a node
+min_samples_leaf	Minimum samples required in a leaf
+
+These parameters can help control model complexity.
