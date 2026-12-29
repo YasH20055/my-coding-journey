@@ -1,0 +1,167 @@
+🚀 Scikit-Learn: Lesson 4
+Support Vector Machines (SVM)
+Current roadmap: Scikit-Learn
+Previous lesson: Random Forest
+Today's topic: Support Vector Machines
+
+SVM is an important classical machine learning algorithm. We'll focus on understanding its logic, mathematics, and implementation.
+
+1. What Is SVM?
+Support Vector Machine (SVM) is a supervised learning method used for:
+
+Classification
+Regression
+Outlier detection
+For classification, SVM learns a decision boundary that separates different classes.
+scikit-learn
+
+Example: Robot Obstacle Classification
+Imagine a robot collecting two measurements:
+
+Distance from an object
+Object height
+We want to classify objects into two categories:
+
+Class 0: Small obstacle
+Class 1: Large obstacle
+An SVM can learn a boundary separating these categories.
+
+2. What Is a Hyperplane?
+A hyperplane is a decision boundary.
+
+In two dimensions, a linear hyperplane is a straight line.
+
+Its equation can be written as:
+
+\boxed{w_1x_1+w_2x_2+b=0}
+Where:
+
+x_1,x_2: Input features
+w_1,w_2: Learned weights
+b: Bias or intercept
+For a linear binary SVM, the sign of the decision function determines which side of the boundary a point lies on.
+
+3. What Is the Margin?
+SVM aims to find a separating boundary with a large margin while controlling classification errors.
+
+Margin: The distance between the decision boundary and its closest supporting training points.
+
+The training observations that define the boundary are called support vectors.
+
+Why Does This Matter?
+A larger margin can help a classifier generalize, although actual performance depends on the data and regularization.
+
+4. Understanding the C Parameter
+In Scikit-Learn:
+
+
+
+SVC(C=1.0)
+C controls regularization.
+
+C Value	General Effect
+Small C	Stronger regularization
+Large C	Weaker regularization
+A large C places a greater penalty on training classification errors.
+
+However, increasing C does not guarantee better test accuracy.
+
+Scikit-Learn documents C as an inverse regularization parameter.
+scikit-learn
+
+5. Understanding Kernels
+Sometimes classes cannot be separated effectively using a straight line.
+
+SVM can use kernels to learn nonlinear decision boundaries.
+
+Common kernels include:
+
+Kernel	Description
+linear	Linear decision boundary
+rbf	Flexible nonlinear boundary
+poly	Polynomial kernel
+sigmoid	Sigmoid kernel
+For example:
+
+
+
+SVC(kernel="linear")
+or:
+
+
+
+SVC(kernel="rbf")
+The RBF kernel is the default for SVC.
+scikit-learn
+
+6. Python Implementation
+Let's use the Iris dataset.
+
+
+
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import make_pipeline
+from sklearn.svm import SVC
+from sklearn.metrics import accuracy_score
+ 
+# Load dataset
+X, y = load_iris(return_X_y=True)
+ 
+# Split dataset
+X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.2,
+    random_state=42,
+    stratify=y
+)
+ 
+# Create pipeline
+model = make_pipeline(
+    StandardScaler(),
+    SVC(kernel="rbf", C=1.0, gamma="scale")
+)
+ 
+# Train
+model.fit(X_train, y_train)
+ 
+# Predict
+predictions = model.predict(X_test)
+ 
+# Evaluate
+print("Accuracy:", accuracy_score(y_test, predictions))
+Explanation
+StandardScaler()
+
+Standardizes numerical features before SVM training.
+
+kernel="rbf"
+
+Uses the Radial Basis Function kernel.
+
+C=1.0
+
+Sets the regularization parameter.
+
+gamma="scale"
+
+Uses Scikit-Learn's feature-dependent default gamma calculation.
+
+7. What Is Gamma?
+For an RBF kernel, gamma influences how quickly similarity decreases with distance.
+
+The RBF kernel is:
+
+\boxed{K(x,x')=\exp(-\gamma\|x-x'\|^2)}
+Where:
+
+x,x': Two feature vectors
+\gamma: Kernel coefficient
+\|x-x'\|^2: Squared Euclidean distance
+General Interpretation
+Smaller gamma: Each training point influences a broader region.
+Larger gamma: Influence becomes more localized.
+Very large gamma values can contribute to overfitting.
+
