@@ -1,0 +1,152 @@
+🌲 Scikit-Learn: Lesson 3
+Random Forest Classification
+
+Current roadmap: Scikit-Learn
+Previous lesson: Decision Trees
+Today's topic: Random Forest
+
+1. What Is Random Forest?
+
+A Random Forest is a machine learning algorithm that combines multiple decision trees to make predictions.
+
+Instead of relying on one tree, it uses a collection of trees.
+
+For classification, the forest combines their predictions to select a class.
+
+Example: Robot Fault Detection
+
+Imagine five decision trees predicting whether a robot has a fault.
+
+Tree	Prediction
+Tree 1	Fault
+Tree 2	Normal
+Tree 3	Fault
+Tree 4	Fault
+Tree 5	Normal
+
+Three trees predict Fault, while two predict Normal.
+
+With equal voting, the final prediction is:
+
+Fault
+
+In Scikit-Learn, RandomForestClassifier combines trees using their predicted class probabilities.
+
+2. Why Use Multiple Trees?
+
+A single decision tree can become overly sensitive to its training data.
+
+Random Forest reduces this problem by combining predictions from multiple trees trained with randomness in the data and feature selection.
+
+Decision Tree vs Random Forest
+Feature	Decision Tree	Random Forest
+Number of trees	One	Multiple
+Interpretability	Easier	More difficult
+Overfitting risk	Can be high	Often reduced
+Training complexity	Lower	Higher
+Prediction	One tree	Combined tree predictions
+
+Random Forest is not guaranteed to outperform a single Decision Tree on every dataset.
+
+3. Important Hyperparameters
+RandomForestClassifier(
+    n_estimators=100,
+    max_depth=5,
+    random_state=42
+)
+Explanation
+
+n_estimators=100
+
+Creates a forest containing 100 decision trees.
+
+max_depth=5
+
+Limits the maximum depth of each tree.
+
+random_state=42
+
+Controls randomness for reproducibility.
+
+4. Python Implementation
+
+We'll use the Iris dataset again so you can compare algorithms on familiar data.
+
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import accuracy_score
+ 
+# Load dataset
+X, y = load_iris(return_X_y=True)
+ 
+# Split dataset
+X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.2,
+    random_state=42,
+    stratify=y
+)
+ 
+# Create Random Forest
+model = RandomForestClassifier(
+    n_estimators=100,
+    max_depth=5,
+    random_state=42
+)
+ 
+# Train
+model.fit(X_train, y_train)
+ 
+# Predict
+predictions = model.predict(X_test)
+ 
+# Evaluate
+print("Accuracy:", accuracy_score(y_test, predictions))
+Understanding the Workflow
+Load the dataset.
+Separate training and testing data.
+Create the Random Forest model.
+Train using .fit().
+Predict using .predict().
+Evaluate accuracy.
+5. Feature Importance
+
+Random Forest can estimate which features contribute most to its tree splits.
+
+iris = load_iris()
+ 
+for feature, importance in zip(
+    iris.feature_names,
+    model.feature_importances_
+):
+    print(feature, importance)
+Important
+
+Feature importance does not automatically prove that a feature causes the prediction.
+
+It describes the feature's contribution according to the model's importance calculation.
+
+6. Visualize Feature Importance
+
+Let's connect Scikit-Learn with Matplotlib.
+
+import matplotlib.pyplot as plt
+ 
+plt.bar(
+    iris.feature_names,
+    model.feature_importances_,
+    color="green"
+)
+ 
+plt.title("Random Forest Feature Importance")
+plt.xlabel("Features")
+plt.ylabel("Importance")
+ 
+plt.xticks(rotation=45)
+plt.tight_layout()
+ 
+plt.show()
+
+This creates a bar chart showing the estimated importance of each feature.
